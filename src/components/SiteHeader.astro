@@ -1,20 +1,18 @@
 ---
 import Brand from "./Brand.astro";
-import { showcaseApps, PLAY_DEVELOPER_URL } from "../data/showcase";
 
 interface Props {
   currentPath: string;
 }
 
 const { currentPath } = Astro.props;
-// Featured apps in the Apps menu (the personalisation apps first, as on the homepage).
-const menuApps = showcaseApps.slice(0, 5);
 const links = [
+  { label: "Home", href: "/" },
+  { label: "Apps", href: "/apps/" },
+  { label: "Web Tools", href: "/tools/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
-  { label: "Web tools", href: "/tools/" },
 ];
-const inApps = currentPath.startsWith("/apps/");
 const isCurrent = (href: string) => currentPath === href || (href !== "/" && currentPath.startsWith(href));
 ---
 
@@ -22,29 +20,11 @@ const isCurrent = (href: string) => currentPath === href || (href !== "/" && cur
   <div class="container header-inner">
     <Brand />
     <nav class="desktop-nav" aria-label="Main navigation">
-      <details class="tools-menu" data-current={inApps ? "true" : undefined}>
-        <summary>Apps</summary>
-        <div class="tools-panel">
-          <div class="container">
-            <div class="hd-apps">
-              {menuApps.map((app) => (
-                <a class="hd-app" href={app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
-                  <img src={app.icon} alt="" width="48" height="48" loading="lazy" decoding="async" />
-                  <span class="hd-app-name">{app.name.split(":")[0]}</span>
-                  <span class="hd-app-cat">{app.category}</span>
-                </a>
-              ))}
-            </div>
-            <p class="hd-apps-all"><a href="/apps/">See all apps →</a></p>
-          </div>
-        </div>
-      </details>
       {links.map((link) => (
         <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
           {link.label}
         </a>
       ))}
-      <a class="hd-cta" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
     </nav>
     <details class="mobile-nav">
       <summary aria-label="Toggle navigation menu">
@@ -52,21 +32,11 @@ const isCurrent = (href: string) => currentPath === href || (href !== "/" && cur
         <span>Menu</span>
       </summary>
       <nav class="mobile-links" aria-label="Mobile navigation">
-        <p class="hd-label">Our apps</p>
-        {menuApps.map((app) => (
-          <a class="hd-row" href={app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
-            <img src={app.icon} alt="" width="36" height="36" loading="lazy" decoding="async" />
-            <span><b>{app.name.split(":")[0]}</b><small>{app.category}</small></span>
-          </a>
-        ))}
-        <a class="hd-all" href="/apps/">See all apps →</a>
-        <hr />
         {links.map((link) => (
           <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
             {link.label}
           </a>
         ))}
-        <a class="hd-cta hd-cta-block" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
       </nav>
     </details>
   </div>
@@ -105,103 +75,3 @@ const isCurrent = (href: string) => currentPath === href || (href !== "/" && cur
     menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
   }
 </script>
-
-<style>
-  .hd-apps {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  .hd-app {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.9rem;
-    border-radius: 16px;
-    color: var(--navy);
-    text-decoration: none;
-  }
-  .hd-app:hover {
-    background: var(--background);
-  }
-  .hd-app img {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    margin-bottom: 0.4rem;
-  }
-  .hd-app-name {
-    font-size: 0.92rem;
-    font-weight: 750;
-  }
-  .hd-app-cat,
-  .hd-row small {
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 500;
-  }
-  .hd-apps-all {
-    margin: 0.75rem 0 0;
-    padding: 0 0.9rem;
-    font-size: 0.85rem;
-    font-weight: 700;
-  }
-  .hd-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.4rem;
-    padding: 0 1rem;
-    border-radius: 999px;
-    background: #0b1a4d;
-    color: #fff !important;
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .hd-cta:hover {
-    background: #16296b;
-  }
-  .hd-label {
-    margin: 0.2rem 0.75rem 0.3rem;
-    color: var(--muted);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .mobile-links .hd-row {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.45rem 0.75rem;
-  }
-  .hd-row img {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-  }
-  .hd-row span {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.25;
-  }
-  .hd-row b {
-    font-weight: 700;
-  }
-  .mobile-links .hd-all {
-    font-weight: 700;
-  }
-  .mobile-links hr {
-    width: 100%;
-    margin: 0.3rem 0;
-    border: 0;
-    border-top: 1px solid var(--border);
-  }
-  .mobile-links .hd-cta-block {
-    display: flex;
-    margin-top: 0.35rem;
-    min-height: 2.75rem;
-    border-radius: 0.6rem;
-  }
-</style>
