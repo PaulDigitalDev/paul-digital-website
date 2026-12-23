@@ -31,14 +31,14 @@ const wall = [...showcaseApps, ...showcaseApps];
       decoding="async"
     />
     <span class="sc-label">Paul Digital · Android apps &amp; web tools</span>
-    <h2 id="sc-hero-h" class="sc-h1">Apps that make Android <em>yours.</em></h2>
+    <h1 id="sc-hero-h" class="sc-h1">Apps that make Android <em>yours.</em></h1>
     <p class="sc-lead">
       Live clock wallpapers, home screen widgets, a launcher and everyday utilities for PDFs, photos and audio. Made by one
       independent developer, offline wherever possible.
     </p>
     <div class="sc-actions">
       <a class="sc-btn sc-btn-dark" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">See the apps on Google Play</a>
-      <a class="sc-btn sc-btn-light" href="#tools">Use the free web tools</a>
+      <a class="sc-btn sc-btn-light" href="/tools/">Use the free web tools</a>
     </div>
     <dl class="sc-stats">
       <div><dt>Apps on Google Play</dt><dd>{showcaseApps.length}</dd></div>
@@ -120,12 +120,11 @@ const wall = [...showcaseApps, ...showcaseApps];
     <p>Try the apps on Google Play, or use the free tools right here in your browser.</p>
     <div class="sc-actions sc-center">
       <a class="sc-btn sc-btn-dark" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">Explore the apps</a>
-      <a class="sc-btn sc-btn-light" href="#tools">Free web tools ↓</a>
+      <a class="sc-btn sc-btn-light" href="/tools/">Free web tools →</a>
     </div>
   </div>
 </section>
 
-<span id="tools"></span>
 
 <script>
   const track = document.getElementById("sc-cards");
@@ -180,6 +179,7 @@ const wall = [...showcaseApps, ...showcaseApps];
     text-transform: uppercase;
     color: #6b6b66;
   }
+  .sc h1,
   .sc h2 {
     margin: 0.4rem 0 0;
     font-weight: 800;
