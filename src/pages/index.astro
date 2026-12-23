@@ -5,24 +5,6 @@ import AppShowcase from "../components/AppShowcase.astro";
 const site = (p: string) => new URL(p, Astro.site).href;
 const json = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
 
-const faqs = [
-  {
-    q: "What does Paul Digital make?",
-    a: "Paul Digital is an independent developer of Android apps on Google Play: live clock depth wallpapers, home screen widgets, a launcher, and utilities for PDFs, photos and audio.",
-  },
-  {
-    q: "Are the apps free?",
-    a: "Most apps are free to download, and some offer an optional one-time Premium purchase with no subscription. A few widget apps are paid once on Google Play.",
-  },
-  {
-    q: "Do the apps upload my files or photos?",
-    a: "No. The apps work on your phone, offline wherever possible. Details for each app are in the privacy policy.",
-  },
-  {
-    q: "Are there free web tools as well?",
-    a: "Yes. Free browser-based tools for images, PDFs, text and calculators are listed on the web tools page. They run in your browser, so files are not uploaded.",
-  },
-];
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -40,11 +22,6 @@ const websiteSchema = {
   url: site("/"),
   publisher: { "@type": "Organization", name: "Paul Digital" },
 };
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
-};
 ---
 
 <BaseLayout
@@ -54,28 +31,8 @@ const faqSchema = {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={json(organizationSchema)} />
     <script type="application/ld+json" set:html={json(websiteSchema)} />
-    <script type="application/ld+json" set:html={json(faqSchema)} />
   </Fragment>
 
   <AppShowcase />
 
-  <section class="home-about" aria-labelledby="home-faq-h">
-    <div class="container prose">
-      <h2 id="home-faq-h">Frequently asked questions</h2>
-      <div class="faq-list">
-        {
-          faqs.map((faq) => (
-            <div class="faq-item">
-              <h3>{faq.q}</h3>
-              <p>{faq.a}</p>
-            </div>
-          ))
-        }
-      </div>
-      <p>
-        Questions or ideas? See the <a href="/apps/">apps</a>, read the <a href="/privacy/">privacy policy</a> or
-        <a href="/contact/">contact us</a>.
-      </p>
-    </div>
-  </section>
 </BaseLayout>
