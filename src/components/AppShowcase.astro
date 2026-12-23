@@ -1,0 +1,494 @@
+---
+// Homepage app showcase: hero, ticker, app carousel, categories, icon wall and closing call to action.
+// The free web tool directory and the SEO text follow below it on the homepage.
+import { showcaseApps, showcaseCategories, PLAY_DEVELOPER_URL } from "../data/showcase";
+import { availableTools } from "../data/toolRegistry";
+
+const tickerWords = [
+  "Live clock wallpapers",
+  "Home screen widgets",
+  "Launcher",
+  "PDF tools",
+  "Photo tools",
+  "Audio converter",
+  "WiFi analyzer",
+  "Receipt scanner",
+  "Offline first",
+  "No sign-up",
+];
+const wall = [...showcaseApps, ...showcaseApps];
+---
+
+<section class="sc" aria-labelledby="sc-hero-h">
+  <div class="sc-wrap sc-hero">
+    <span class="sc-label">Paul Digital · Android apps &amp; web tools</span>
+    <h2 id="sc-hero-h" class="sc-h1">Apps that make Android <em>yours.</em></h2>
+    <p class="sc-lead">
+      Live clock wallpapers, home screen widgets, a launcher and everyday utilities for PDFs, photos and audio. Made by one
+      independent developer, offline wherever possible.
+    </p>
+    <div class="sc-actions">
+      <a class="sc-btn sc-btn-dark" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">See the apps on Google Play</a>
+      <a class="sc-btn sc-btn-light" href="#tools">Use the free web tools</a>
+    </div>
+    <dl class="sc-stats">
+      <div><dt>Apps on Google Play</dt><dd>{showcaseApps.length}</dd></div>
+      <div><dt>Free web tools</dt><dd>{availableTools.length}+</dd></div>
+      <div><dt>Files uploaded by our web tools</dt><dd>0</dd></div>
+    </dl>
+  </div>
+
+  <div class="sc-ticker" aria-hidden="true">
+    {[0, 1].map((row) => (
+      <div class={`sc-ticker-row ${row ? "sc-rev" : ""}`}>
+        <div class="sc-ticker-track">
+          {[...tickerWords, ...tickerWords].map((w) => <span>{w}<i>✦</i></span>)}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="sc-wrap" id="apps-collection">
+    <div class="sc-head">
+      <div>
+        <span class="sc-label">The collection</span>
+        <h2>Apps people <em>keep.</em></h2>
+      </div>
+      <div class="sc-arrows">
+        <button type="button" class="sc-arrow" data-dir="-1" aria-label="Previous apps">←</button>
+        <button type="button" class="sc-arrow" data-dir="1" aria-label="Next apps">→</button>
+      </div>
+    </div>
+    <ol class="sc-cards" id="sc-cards">
+      {showcaseApps.map((app, i) => (
+        <li class="sc-card" style={`--tint:${app.tint}`}>
+          <a href={app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
+            <span class="sc-num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="sc-art">
+              <img src={app.icon} alt="" width="112" height="112" loading="lazy" decoding="async" />
+            </span>
+            <span class="sc-meta">
+              <span class="sc-cat">{app.category}</span>
+              <span class="sc-name">{app.name}</span>
+              <span class="sc-blurb">{app.blurb}</span>
+              <span class="sc-go">{app.external ? "Get it on Google Play" : "See the app"} <b aria-hidden="true">{app.external ? "↗" : "→"}</b></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="sc-wrap">
+    <span class="sc-label">Browse by category</span>
+    <h2>Pick what you <em>need.</em></h2>
+    <ul class="sc-cats">
+      {showcaseCategories.map((c, i) => (
+        <li>
+          <a href={c.href} class="sc-catcard" target={c.external ? "_blank" : undefined} rel={c.external ? "noopener noreferrer" : undefined}>
+            <span class="sc-num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="sc-catname">{c.name}</span>
+            <span class="sc-catdesc">{c.desc}</span>
+            <span class="sc-catcount">{c.count}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="sc-wall" aria-hidden="true">
+    {[0, 1].map((row) => (
+      <div class={`sc-wall-row ${row ? "sc-rev" : ""}`}>
+        <div class="sc-wall-track">
+          {wall.map((app) => <img src={app.icon} alt="" width="72" height="72" loading="lazy" decoding="async" />)}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="sc-wrap sc-cta">
+    <h2>Make it <em>yours.</em></h2>
+    <p>Try the apps on Google Play, or use the free tools right here in your browser.</p>
+    <div class="sc-actions sc-center">
+      <a class="sc-btn sc-btn-dark" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">Explore the apps</a>
+      <a class="sc-btn sc-btn-light" href="#tools">Free web tools ↓</a>
+    </div>
+  </div>
+</section>
+
+<span id="tools"></span>
+
+<script>
+  const track = document.getElementById("sc-cards");
+  document.querySelectorAll<HTMLButtonElement>(".sc-arrow").forEach((b) => {
+    b.addEventListener("click", () => {
+      if (!track) return;
+      const card = track.querySelector<HTMLElement>(".sc-card");
+      const step = card ? card.offsetWidth + 16 : 300;
+      track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: "smooth" });
+    });
+  });
+</script>
+
+<style>
+  .sc {
+    --ink: #121212;
+    --soft: #f7f7f5;
+    --line: #e7e5e0;
+    --accent: #ff5a3c;
+    background: var(--soft);
+    color: var(--ink);
+    padding-bottom: 3rem;
+    overflow: hidden;
+  }
+  .sc-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem 0;
+  }
+  .sc em {
+    font-style: italic;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .sc-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b6b66;
+  }
+  .sc h2 {
+    margin: 0.4rem 0 0;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+  .sc .sc-h1 {
+    font-size: clamp(2.6rem, 8vw, 5.6rem);
+    max-width: 12ch;
+  }
+  .sc h2 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+  }
+  .sc-lead {
+    max-width: 46ch;
+    font-size: 1.1rem;
+    color: #45453f;
+    margin: 1.25rem 0 0;
+  }
+  .sc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .sc-center {
+    justify-content: center;
+  }
+  .sc-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+  .sc-btn:hover {
+    transform: translateY(-2px);
+  }
+  .sc-btn-dark {
+    background: var(--ink);
+    color: #fff;
+  }
+  .sc-btn-dark:hover {
+    color: #fff;
+  }
+  .sc-btn-light {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .sc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2.75rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .sc-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .sc-stats dd {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .sc-stats dt {
+    color: #6b6b66;
+    font-size: 0.88rem;
+  }
+
+  .sc-ticker {
+    margin-top: 3.5rem;
+    border-block: 1px solid var(--line);
+    background: #fff;
+  }
+  .sc-ticker-row,
+  .sc-wall-row {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .sc-ticker-track,
+  .sc-wall-track {
+    display: inline-flex;
+    animation: sc-scroll 40s linear infinite;
+  }
+  .sc-rev .sc-ticker-track,
+  .sc-rev .sc-wall-track {
+    animation-direction: reverse;
+  }
+  .sc-ticker-track span {
+    padding: 0.85rem 0;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sc-ticker-track i {
+    font-style: normal;
+    color: var(--accent);
+    margin: 0 1.1rem;
+  }
+  .sc-rev .sc-ticker-track span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--ink);
+  }
+  @keyframes sc-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .sc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+  .sc-arrows {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .sc-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .sc-arrow:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .sc-cards {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(250px, 280px);
+    gap: 1rem;
+    margin: 1.75rem 0 0;
+    padding: 0 0 1rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .sc-card {
+    scroll-snap-align: start;
+  }
+  .sc-card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 28px;
+    background: #fff;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .sc-card a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  }
+  .sc-num {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #8a8a84;
+  }
+  .sc-card .sc-num {
+    position: absolute;
+    top: 1rem;
+    left: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    z-index: 1;
+  }
+  .sc-art {
+    display: grid;
+    place-items: center;
+    height: 190px;
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--tint) 75%, #fff), var(--tint));
+  }
+  .sc-art img {
+    width: 112px;
+    height: 112px;
+    border-radius: 28px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+  }
+  .sc-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.1rem 1.2rem 1.3rem;
+    flex: 1;
+  }
+  .sc-cat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8a8a84;
+  }
+  .sc-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .sc-blurb {
+    color: #55554f;
+    font-size: 0.92rem;
+    flex: 1;
+  }
+  .sc-go {
+    margin-top: 0.6rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .sc-cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sc-catcard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    height: 100%;
+    padding: 1.4rem;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .sc-catcard:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .sc-catname {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-top: 1.5rem;
+  }
+  .sc-catdesc {
+    font-size: 0.9rem;
+    opacity: 0.75;
+    flex: 1;
+  }
+  .sc-catcount {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+
+  .sc-wall {
+    margin-top: 3.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .sc-wall-track {
+    gap: 1rem;
+    animation-duration: 55s;
+  }
+  .sc-wall-track img {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    margin-right: 1rem;
+  }
+
+  .sc-cta {
+    text-align: center;
+  }
+  .sc-cta h2 {
+    font-size: clamp(2.6rem, 8vw, 5rem);
+  }
+  .sc-cta p {
+    color: #55554f;
+    margin: 1rem auto 0;
+    max-width: 40ch;
+  }
+
+  @media (max-width: 640px) {
+    .sc-stats dd {
+      font-size: 1.7rem;
+    }
+    .sc-stats dt {
+      font-size: 0.75rem;
+    }
+    .sc-cats {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .sc-catcard {
+      padding: 1rem;
+    }
+    .sc-catname {
+      font-size: 1.1rem;
+      margin-top: 0.75rem;
+    }
+    .sc-arrows {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-ticker-track,
+    .sc-wall-track {
+      animation: none;
+    }
+    .sc-btn,
+    .sc-card a {
+      transition: none;
+    }
+  }
+</style>
