@@ -21,6 +21,15 @@ const wall = [...showcaseApps, ...showcaseApps];
 
 <section class="sc" aria-labelledby="sc-hero-h">
   <div class="sc-wrap sc-hero">
+    <img
+      class="sc-banner"
+      src="/paul-digital-banner.webp"
+      alt="Paul Digital: Android apps, web tools and utilities at pauldigital.dev"
+      width="1600"
+      height="533"
+      fetchpriority="high"
+      decoding="async"
+    />
     <span class="sc-label">Paul Digital · Android apps &amp; web tools</span>
     <h2 id="sc-hero-h" class="sc-h1">Apps that make Android <em>yours.</em></h2>
     <p class="sc-lead">
@@ -151,6 +160,17 @@ const wall = [...showcaseApps, ...showcaseApps];
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 500;
     color: var(--accent);
+  }
+  .sc-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 2.5rem;
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(11, 31, 94, 0.12);
+  }
+  .sc-hero {
+    padding-top: 1.5rem;
   }
   .sc-label {
     display: inline-block;
@@ -460,6 +480,10 @@ const wall = [...showcaseApps, ...showcaseApps];
   }
 
   @media (max-width: 640px) {
+    .sc-banner {
+      border-radius: 16px;
+      margin-bottom: 1.75rem;
+    }
     .sc-stats dd {
       font-size: 1.7rem;
     }

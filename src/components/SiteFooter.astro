@@ -1,56 +1,177 @@
 ---
-import Brand from "./Brand.astro";
+
+const PLAY_DEV = "https://play.google.com/store/apps/dev?id=7949073170466838031";
+const play = (id: string) => `https://play.google.com/store/apps/details?id=${id}`;
 
 const groups = [
   {
-    title: "Explore",
+    title: "Pages",
     links: [
+      { label: "Home", href: "/" },
       { label: "Apps", href: "/apps/" },
       { label: "Web tools", href: "/tools/" },
+      { label: "Guides", href: "/guides/" },
       { label: "Format conversions", href: "/format-conversions/" },
       { label: "Tools in other languages", href: "/languages/" },
-      { label: "Guides", href: "/guides/" },
-    ],
-  },
-  {
-    title: "Paul Digital",
-    links: [
       { label: "About", href: "/about/" },
-      { label: "Contact", href: "/contact/" },
+      { label: "Contact & Support", href: "/contact/" },
     ],
   },
   {
-    title: "Information",
+    title: "Popular",
     links: [
-      { label: "Privacy", href: "/privacy/" },
-      { label: "Analytics choices", href: "#analytics-choices" },
-      { label: "Terms", href: "/terms/" },
+      { label: "Depthly: Live Clock Wallpapers", href: play("com.pauldigital.live.clock.wallpapers"), external: true },
+      { label: "Tonal Widgets", href: play("com.pauldigital.widgets.material.you"), external: true },
+      { label: "Widgets: Aesthetic & Minimal", href: play("com.pauldigital.aesthetic.minimal.widget.theme"), external: true },
+      { label: "Lumio Launcher", href: play("com.pauldigital.launcher.lumio"), external: true },
+      { label: "Image Compressor", href: "/image-compressor/" },
+      { label: "JPG to PDF", href: "/jpg-to-pdf/" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy Policy", href: "/privacy/" },
+      { label: "Terms of Use", href: "/terms/" },
       { label: "Licenses", href: "/licenses/" },
+      { label: "Analytics choices", href: "#analytics-choices" },
+    ],
+  },
+  {
+    title: "Contact",
+    links: [
+      { label: "Email us", href: "mailto:askpaulonline@gmail.com" },
+      { label: "Google Play", href: PLAY_DEV, external: true, accent: true },
     ],
   },
 ];
 ---
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <Brand footer />
-      <p>Lightweight Android utilities and practical web tools, made with care.</p>
+<footer class="pd-footer">
+  <div class="pd-footer-inner">
+    <div class="pd-footer-brand">
+      <a class="pd-footer-logo" href="/" aria-label="Paul Digital home">
+        <img class="pd-footer-mark" src="/paul-digital-icon.png" alt="" width="48" height="48" decoding="async" loading="lazy" />
+        <span>Paul Digital</span>
+      </a>
+      <p>Apps that make Android yours.<br />Android apps and free web tools.</p>
     </div>
-    <nav class="footer-links" aria-label="Footer navigation">
+    <nav class="pd-footer-links" aria-label="Footer navigation">
       {groups.map((group) => (
-        <section class="footer-group" aria-label={group.title}>
+        <section aria-label={group.title}>
           <h2>{group.title}</h2>
           <ul>
             {group.links.map((link) => (
-              <li><a href={link.href}>{link.label}</a></li>
+              <li>
+                <a
+                  href={link.href}
+                  class:list={[link.accent && "pd-accent"]}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
             ))}
           </ul>
         </section>
       ))}
     </nav>
+    <p class="pd-copy">© {new Date().getFullYear()} Paul Digital. All rights reserved.</p>
   </div>
-  <div class="container copyright">
-    <p>© {new Date().getFullYear()} Paul Digital. All rights reserved.</p>
-  </div>
+  <div class="pd-footer-word" aria-hidden="true">PAULDIGITAL</div>
 </footer>
+
+<style>
+  .pd-footer {
+    position: relative;
+    overflow: hidden;
+    background: #252c30;
+    color: #e9ecee;
+  }
+  .pd-footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .pd-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .pd-footer-logo:hover {
+    color: #fff;
+  }
+  .pd-footer-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .pd-footer-brand p {
+    margin: 1rem 0 0;
+    color: #a9b1b6;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  .pd-footer-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .pd-footer-links h2 {
+    margin: 0 0 0.9rem;
+    color: #a9b1b6;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .pd-footer-links ul {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pd-footer-links a {
+    color: #f3f5f6;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+  .pd-footer-links a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .pd-footer-links a.pd-accent {
+    color: #5fb4ff;
+  }
+  .pd-copy {
+    margin: 2.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid #3a4348;
+    color: #8f989d;
+    font-size: 0.85rem;
+  }
+  .pd-footer-word {
+    margin: -0.5rem 0 -1.6rem;
+    text-align: center;
+    font-size: clamp(3.5rem, 15vw, 12rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #2f373c;
+    white-space: nowrap;
+    user-select: none;
+  }
+  @media (max-width: 760px) {
+    .pd-footer-links {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
