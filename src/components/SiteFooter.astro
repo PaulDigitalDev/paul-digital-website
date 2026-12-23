@@ -3,7 +3,9 @@
 const PLAY_DEV = "https://play.google.com/store/apps/dev?id=7949073170466838031";
 const play = (id: string) => `https://play.google.com/store/apps/details?id=${id}`;
 
-const groups = [
+type FooterLink = { label: string; href: string; external?: boolean; accent?: boolean };
+
+const groups: { title: string; links: FooterLink[] }[] = [
   {
     title: "Pages",
     links: [
