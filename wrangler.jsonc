@@ -1,0 +1,10 @@
+// Cloudflare Workers config: publish the static Astro build (dist/) as-is.
+// Having this file stops `wrangler deploy` from auto-configuring the project as a server app.
+{
+  "name": "paul-digital-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
