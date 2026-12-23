@@ -1,78 +1,50 @@
 ---
 import Brand from "./Brand.astro";
-import { buildDirectory } from "../data/homeDirectory";
+import { showcaseApps, PLAY_DEVELOPER_URL } from "../data/showcase";
 
 interface Props {
   currentPath: string;
 }
 
 const { currentPath } = Astro.props;
+// Featured apps in the Apps menu (the personalisation apps first, as on the homepage).
+const menuApps = showcaseApps.slice(0, 5);
 const links = [
-  { label: "Home", href: "/" },
-  { label: "Apps", href: "/apps/" },
-  { label: "Guides", href: "/guides/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
+  { label: "Web tools", href: "/tools/" },
 ];
-
-/* Tools menu: the first few tools of each main group on the home page, plus a link to the whole category. Plain links in the
-   page HTML, so they work without script and are crawlable. */
-const directory = new Map(buildDirectory().map((group) => [group.id, group]));
-const menuSpec = [
-  { id: "pdf", title: "PDF Tools", all: "/tools/document/", count: 6 },
-  { id: "image", title: "Image Tools", all: "/tools/image/", count: 6 },
-  { id: "photo", title: "Photo & Form Resizers", all: "/government-job-photo-signature-resizer/", count: 5 },
-  { id: "calculators", title: "Calculators", all: "/tools/calculators/", count: 6 },
-  { id: "units", title: "Unit Converters", all: "/tools/units/", count: 6 },
-  { id: "land", title: "Land Converters", all: "/tools/land/", count: 5 },
-  { id: "weight", title: "Weight Converters", all: "/tools/weight/", count: 5 },
-  { id: "text", title: "Text Tools", all: "/tools/text/", count: 5 },
-];
-const toolsMenu = menuSpec.map((spec) => ({ title: spec.title, all: spec.all, links: (directory.get(spec.id)?.tools ?? []).slice(0, spec.count) }));
-const inTools = currentPath === "/tools/" || currentPath.startsWith("/tools/");
-const playStoreUrl = "https://play.google.com/store/apps/dev?id=7949073170466838031";
-
-const isCurrent = (href: string) =>
-  currentPath === href || (href !== "/" && currentPath.startsWith(href));
+const inApps = currentPath.startsWith("/apps/");
+const isCurrent = (href: string) => currentPath === href || (href !== "/" && currentPath.startsWith(href));
 ---
 
 <header class="site-header">
   <div class="container header-inner">
     <Brand />
     <nav class="desktop-nav" aria-label="Main navigation">
-      {links.slice(0, 2).map((link) => (
-        <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
-          {link.label}
-        </a>
-      ))}
-      <details class="tools-menu" data-current={inTools ? "true" : undefined}>
-        <summary>Tools</summary>
+      <details class="tools-menu" data-current={inApps ? "true" : undefined}>
+        <summary>Apps</summary>
         <div class="tools-panel">
           <div class="container">
-            <p class="tools-panel-top"><a href="/tools/">All web tools</a> <a href="/languages/">Tools in other languages</a></p>
-            <div class="tools-panel-grid">
-              {toolsMenu.map((group) => (
-                <section>
-                  <p class="tools-group-title"><a href={group.all}>{group.title}</a></p>
-                  <ul>
-                    {group.links.map((tool) => (
-                      <li><a href={tool.href}>{tool.name}</a></li>
-                    ))}
-                  </ul>
-                </section>
+            <div class="hd-apps">
+              {menuApps.map((app) => (
+                <a class="hd-app" href={app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
+                  <img src={app.icon} alt="" width="48" height="48" loading="lazy" decoding="async" />
+                  <span class="hd-app-name">{app.name.split(":")[0]}</span>
+                  <span class="hd-app-cat">{app.category}</span>
+                </a>
               ))}
             </div>
+            <p class="hd-apps-all"><a href="/apps/">See all apps →</a></p>
           </div>
         </div>
       </details>
-      {links.slice(2).map((link) => (
+      {links.map((link) => (
         <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
           {link.label}
         </a>
       ))}
-      <a class="button button-primary nav-cta nav-store-link" href={playStoreUrl} target="_blank" rel="noopener noreferrer">
-        View on Play Store
-      </a>
+      <a class="hd-cta" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
     </nav>
     <details class="mobile-nav">
       <summary aria-label="Toggle navigation menu">
@@ -80,41 +52,28 @@ const isCurrent = (href: string) =>
         <span>Menu</span>
       </summary>
       <nav class="mobile-links" aria-label="Mobile navigation">
-        {links.slice(0, 2).map((link) => (
+        <p class="hd-label">Our apps</p>
+        {menuApps.map((app) => (
+          <a class="hd-row" href={app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
+            <img src={app.icon} alt="" width="36" height="36" loading="lazy" decoding="async" />
+            <span><b>{app.name.split(":")[0]}</b><small>{app.category}</small></span>
+          </a>
+        ))}
+        <a class="hd-all" href="/apps/">See all apps →</a>
+        <hr />
+        {links.map((link) => (
           <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
             {link.label}
           </a>
         ))}
-        <details class="mobile-tools">
-          <summary>Tools</summary>
-          <a class="mobile-tools-all" href="/tools/">All web tools</a>
-          {toolsMenu.map((group) => (
-            <div class="mobile-tools-group">
-              <a class="mobile-tools-title" href={group.all}>{group.title}</a>
-              <ul>
-                {group.links.map((tool) => (
-                  <li><a href={tool.href}>{tool.name}</a></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <a class="mobile-tools-all" href="/languages/">Tools in other languages</a>
-        </details>
-        {links.slice(2).map((link) => (
-          <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
-            {link.label}
-          </a>
-        ))}
-        <a class="nav-store-link" href={playStoreUrl} target="_blank" rel="noopener noreferrer">
-          View on Play Store
-        </a>
+        <a class="hd-cta hd-cta-block" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
       </nav>
     </details>
   </div>
 </header>
 
 <script>
-  // Close the mobile menu when tapping outside it, pressing Escape, or choosing a link.
+  // Close the menus when tapping outside it, pressing Escape, or choosing a link.
   const toolsMenu = document.querySelector<HTMLDetailsElement>("details.tools-menu");
   if (toolsMenu) {
     document.addEventListener("click", (event) => {
@@ -146,3 +105,103 @@ const isCurrent = (href: string) =>
     menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
   }
 </script>
+
+<style>
+  .hd-apps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .hd-app {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem;
+    border-radius: 16px;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .hd-app:hover {
+    background: var(--background);
+  }
+  .hd-app img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    margin-bottom: 0.4rem;
+  }
+  .hd-app-name {
+    font-size: 0.92rem;
+    font-weight: 750;
+  }
+  .hd-app-cat,
+  .hd-row small {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+  .hd-apps-all {
+    margin: 0.75rem 0 0;
+    padding: 0 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .hd-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.4rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: #0b1a4d;
+    color: #fff !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hd-cta:hover {
+    background: #16296b;
+  }
+  .hd-label {
+    margin: 0.2rem 0.75rem 0.3rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .mobile-links .hd-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.45rem 0.75rem;
+  }
+  .hd-row img {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .hd-row span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .hd-row b {
+    font-weight: 700;
+  }
+  .mobile-links .hd-all {
+    font-weight: 700;
+  }
+  .mobile-links hr {
+    width: 100%;
+    margin: 0.3rem 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .mobile-links .hd-cta-block {
+    display: flex;
+    margin-top: 0.35rem;
+    min-height: 2.75rem;
+    border-radius: 0.6rem;
+  }
+</style>
