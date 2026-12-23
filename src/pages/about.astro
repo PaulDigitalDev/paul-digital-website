@@ -1,81 +1,130 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { publishedApps } from "../data/apps";
-import { guides } from "../data/guides";
-import { availableTools } from "../data/toolRegistry";
+import { showcaseApps, PLAY_DEVELOPER_URL } from "../data/showcase";
+
+const groups = [
+  {
+    title: "Personalisation",
+    text: "Depth-effect live clock wallpapers, home screen widgets in Material You and dot-matrix styles, and a fast, clean launcher.",
+  },
+  {
+    title: "Documents & PDFs",
+    text: "Convert images and Word files to PDF and keep receipts organised for tax time, right on your phone.",
+  },
+  {
+    title: "Photos, audio & network",
+    text: "Compress photos to an exact size, edit photo metadata, convert audio and check your WiFi.",
+  },
+];
+
+const principles = [
+  {
+    title: "Private by design",
+    text: "Apps work on your device and offline wherever possible. Your photos and files stay on your phone.",
+  },
+  {
+    title: "Fair pricing",
+    text: "Optional upgrades are one-time purchases. No subscriptions, and no accounts to create.",
+  },
+  {
+    title: "Built with care",
+    text: "Clean, modern design, light on battery and storage, with regular updates based on user feedback.",
+  },
+  {
+    title: "Original work",
+    text: "Our designs, wallpapers and widgets are made in-house. We never copy other apps or brands.",
+  },
+];
 ---
 
 <BaseLayout
-  title="About Paul Digital — Android Utility Apps and Free Browser Tools"
-  description="Paul Digital is an independent developer of Android utility apps and free browser-based tools for images, PDFs and documents. Learn how the tools work and how the guides are written."
+  title="About Paul Digital — Independent Android App Developer"
+  description="Paul Digital is an independent Android app developer making live clock wallpapers, home screen widgets, a launcher and everyday utilities. Private, fairly priced and carefully made."
 >
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">About</span>
-      <h1>Useful software, thoughtfully made.</h1>
+      <span class="eyebrow">About us</span>
+      <h1>Apps that make Android yours.</h1>
       <p>
-        Paul Digital is an independent developer of lightweight Android utilities and free web tools for everyday file tasks,
-        used by people around the world.
+        Paul Digital is an independent studio that designs and builds Android apps for people who care how their phone looks
+        and works.
       </p>
     </div>
   </section>
+
   <section class="content-section">
     <div class="container prose">
-      <h2>What Paul Digital does</h2>
+      <h2>Who we are</h2>
       <p>
-        Most of us run into the same small file problems again and again: a form that rejects a photo for being 3 KB too large,
-        a document that has to be sent as one PDF, an iPhone picture a website will not accept, a screenshot whose text you need
-        to copy. Paul Digital builds simple tools for exactly these jobs, without accounts, clutter or unnecessary permissions.
-      </p>
-      <p>The work falls into three parts:</p>
-      <ul>
-        <li>
-          <strong>{availableTools.length} free <a href="/tools/">web tools</a></strong> for compressing, resizing, cropping and
-          converting images, turning JPGs into PDFs, and extracting text from pictures.
-        </li>
-        <li>
-          <strong>{publishedApps.length} <a href="/apps/">Android apps</a></strong> on Google Play, including
-          {publishedApps.slice(0, 3).map((app, i) => <>{i > 0 && ", "}<a href={`/apps/${app.slug}/`}>{app.name}</a></>)}.
-        </li>
-        <li>
-          <strong>{guides.length} in-depth <a href="/guides/">guides</a></strong> that explain the problems behind the tools,
-          such as how image file size works and what photo metadata reveals.
-        </li>
-      </ul>
-
-      <h2>How the web tools work</h2>
-      <p>
-        Every web tool on this site runs inside your browser. When you choose a file, it is read and processed on your own phone
-        or computer, and the result is offered as a download. Your files are not uploaded to Paul Digital or anyone else, which
-        makes the tools quick on slow connections and suitable for private documents. The guide
-        <a href="/guides/how-browser-based-file-tools-work/">how browser-based file tools work</a> explains this in detail and
-        shows how to check it yourself.
-      </p>
-      <p>
-        Tools that aim for a target, such as a size in KB, always measure and report the real result rather than assuming it.
-        If a target cannot be reached without making the file unusable, the tool says so.
+        Paul Digital started with simple utilities for everyday tasks and has grown into a collection of
+        {showcaseApps.length} apps on Google Play. Every app is planned, designed and maintained in-house, with a focus on
+        quality over quantity and on features people actually use.
       </p>
 
-      <h2>How the guides are written</h2>
+      <h2>What we make</h2>
+      <div class="ab-grid">
+        {groups.map((g) => (
+          <div class="ab-card">
+            <h3>{g.title}</h3>
+            <p>{g.text}</p>
+          </div>
+        ))}
+      </div>
       <p>
-        Guides are written from hands-on use of the tools and the file formats they handle, in plain language, with concrete
-        numbers where they help. Where rules are set by someone else, such as exam boards, governments or social networks, the
-        guides describe typical requirements and point you to the official instructions, because those rules vary and change.
-        Guides show the date they were last updated and are revised when formats, platforms or the tools change.
+        Browse the full collection on the <a href="/apps/">apps page</a> or on our
+        <a href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">Google Play developer page</a>.
       </p>
 
-      <h2>Privacy and advertising</h2>
+      <h2>What we stand for</h2>
+      <div class="ab-grid ab-grid-2">
+        {principles.map((p) => (
+          <div class="ab-card">
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>Free web tools</h2>
       <p>
-        The website uses Google Analytics only if you accept it in the consent banner, and may show advertising to keep the tools
-        free. Neither receives the files you process. Details are in the <a href="/privacy/">Privacy Policy</a>, and the rules for
-        using the site are in the <a href="/terms/">Terms of Use</a>.
+        Alongside the apps, we offer free <a href="/tools/">web tools</a> for images, PDFs, text and calculations. They run
+        entirely in your browser, so your files are never uploaded.
       </p>
 
-      <h2>Contact</h2>
+      <h2>Privacy</h2>
       <p>
-        For app support, feedback, corrections to a guide, or general and business inquiries, email
-        <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a> or see the <a href="/contact/">contact page</a>.
+        How each app and the website handle information is explained in our <a href="/privacy/">Privacy Policy</a>. The rules
+        for using the website are in the <a href="/terms/">Terms of Use</a>.
+      </p>
+
+      <h2>Get in touch</h2>
+      <p>
+        We read every message. For support, feedback or business inquiries, visit the <a href="/contact/">contact page</a> or
+        email <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
       </p>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .ab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .ab-card {
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white, #fff);
+  }
+  .ab-card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .ab-card p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+</style>

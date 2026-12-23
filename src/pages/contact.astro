@@ -1,45 +1,114 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const EMAIL = "askpaulonline@gmail.com";
+const mail = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
+
+const topics = [
+  {
+    title: "App support",
+    text: "Something not working as expected? Tell us the app name, your phone model and Android version, and the steps that lead to the problem.",
+    subject: "App support",
+    cta: "Get support",
+  },
+  {
+    title: "Feedback & ideas",
+    text: "Feature requests, wallpaper or widget ideas and general feedback help shape every update.",
+    subject: "Feedback",
+    cta: "Send feedback",
+  },
+  {
+    title: "Purchases",
+    text: "Purchases are made through Google Play. To restore a purchase on a new phone, use the Restore option in the app. Refunds are handled by Google Play.",
+    subject: "Purchase question",
+    cta: "Ask about a purchase",
+  },
+  {
+    title: "Privacy",
+    text: "Questions about how information is handled, as described in our Privacy Policy.",
+    subject: "Privacy",
+    cta: "Contact about privacy",
+  },
+  {
+    title: "Business & partnerships",
+    text: "Press, collaborations, licensing and other business inquiries.",
+    subject: "Business inquiry",
+    cta: "Get in touch",
+  },
+];
 ---
 
 <BaseLayout
-  title="Contact Paul Digital"
-  description="Contact Paul Digital for app support, bug reports, feature feedback, privacy and legal questions, or general inquiries."
+  title="Contact Paul Digital — Support and Inquiries"
+  description="Contact Paul Digital for app support, feedback, purchase and privacy questions, or business inquiries."
 >
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow">Contact</span>
-      <h1>Get in touch</h1>
-      <p>For support and inquiries, contact Paul Digital by email.</p>
+      <h1>We're here to help.</h1>
+      <p>
+        Whether you need help with an app, have an idea, or want to work together, email us at
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+      </p>
     </div>
   </section>
+
   <section class="content-section">
-    <div class="container prose">
-      <p>
-        Contact <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a> for app
-        support, bug reports, feature feedback, privacy questions, legal or Terms questions, and
-        business or general inquiries.
-      </p>
-      <h2>App support</h2>
-      <p>
-        To help us understand an app issue, include the app name, device model, Android version,
-        a description of the problem, and the steps needed to reproduce it, if applicable.
-      </p>
-      <h2>Website tools and guides</h2>
-      <p>
-        If a web tool gives an unexpected result, tell us the tool's address, the browser and device you used, and the type and
-        approximate size of the file. Please do not attach private documents; a similar test file is enough. If you find a
-        mistake or something out of date in a <a href="/guides/">guide</a>, include the guide's title and what should change.
-      </p>
-      <h2>Privacy requests</h2>
-      <p>
-        For questions about the information described in the <a href="/privacy/">Privacy Policy</a>, email the same address
-        with "Privacy" in the subject line.
-      </p>
-      <p>
-        <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> ·
-        <a href="/apps/">Paul Digital apps</a>
-      </p>
+    <div class="container">
+      <div class="ct-grid">
+        {topics.map((t) => (
+          <div class="ct-card">
+            <h2>{t.title}</h2>
+            <p>{t.text}</p>
+            <a class="ct-link" href={mail(t.subject)}>{t.cta} →</a>
+          </div>
+        ))}
+      </div>
+
+      <div class="prose ct-notes">
+        <h2>Before you write</h2>
+        <ul>
+          <li>Please don't send passwords, payment details or private documents by email.</li>
+          <li>For a web tool issue, include the tool's address, your browser and device, and the file type. A similar test file is enough.</li>
+          <li>Screenshots or a short screen recording help us fix app problems faster.</li>
+        </ul>
+        <p>
+          <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/apps/">Our apps</a>
+        </p>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .ct-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+  .ct-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white, #fff);
+  }
+  .ct-card h2 {
+    margin: 0 0 0.45rem;
+    font-size: 1.15rem;
+  }
+  .ct-card p {
+    flex: 1;
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .ct-link {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ct-notes {
+    margin-top: 2.5rem;
+  }
+</style>
