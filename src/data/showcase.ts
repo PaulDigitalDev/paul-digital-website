@@ -24,6 +24,15 @@ const site = (slug: keyof typeof apps, category: string, blurb: string, tint: st
 
 export const showcaseApps: ShowcaseApp[] = [
   {
+    name: "Anime Depth Clock Wallpapers",
+    category: "Wallpapers",
+    blurb: "Original anime live wallpapers with the clock behind the character, 3D tilt and sakura petals.",
+    icon: "/apps/anime-depth-icon.png",
+    href: play("com.pauldigital.anime.depth.clock.wallpapers"),
+    external: true,
+    tint: "#5a1e6e",
+  },
+  {
     name: "Depthly: Live Clock Wallpapers",
     category: "Wallpapers",
     blurb: "A live clock behind the subject of your wallpaper, or make your own from any photo.",
