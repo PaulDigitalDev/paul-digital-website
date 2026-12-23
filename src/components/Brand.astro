@@ -1,17 +1,19 @@
 ---
-import { BRAND_LOGO } from "../config/brand";
-
 interface Props {
   footer?: boolean;
 }
 
 const { footer = false } = Astro.props;
+const words = [
+  { text: "Paul", accent: false },
+  { text: "Digital", accent: true },
+];
 ---
 
 <a class:list={["brand", footer && "brand-footer"]} href="/" aria-label="Paul Digital home">
   <img
-    class="brand-mark"
-    src={BRAND_LOGO}
+    class="brand-mark brand-icon"
+    src="/paul-digital-icon.png"
     alt=""
     width={footer ? 28 : 36}
     height={footer ? 28 : 36}
@@ -20,6 +22,68 @@ const { footer = false } = Astro.props;
   {footer ? (
     <span>Paul Digital</span>
   ) : (
-    <span>Paul <span class="brand-accent">Digital</span></span>
+    <span class="brand-type" aria-hidden="true">
+      {words.map((word, w) => (
+        <span class:list={[word.accent && "brand-accent"]}>
+          {w > 0 && <span class="brand-ch"> </span>}
+          {[...word.text].map((ch) => <span class="brand-ch">{ch}</span>)}
+        </span>
+      ))}
+      <span class="brand-caret"></span>
+    </span>
   )}
 </a>
+
+{!footer && (
+  <script>
+    // Types "Paul Digital" letter by letter once per page load. Without JavaScript, or with
+    // reduced motion, the name simply shows in full.
+    const root = document.querySelector<HTMLElement>(".brand-type");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (root && !reduce) {
+      const chars = Array.from(root.querySelectorAll<HTMLElement>(".brand-ch"));
+      root.classList.add("is-typing");
+      chars.forEach((ch, i) => {
+        window.setTimeout(() => ch.classList.add("is-shown"), 250 + i * 90);
+      });
+      window.setTimeout(() => root.classList.add("is-done"), 250 + chars.length * 90 + 2400);
+    }
+  </script>
+)}
+
+<style>
+  .brand-icon {
+    border-radius: 9px;
+  }
+  .brand-type {
+    display: inline-flex;
+    align-items: center;
+    white-space: pre;
+  }
+  .brand-type.is-typing .brand-ch {
+    display: none;
+  }
+  .brand-type.is-typing .brand-ch.is-shown {
+    display: inline;
+  }
+  .brand-caret {
+    display: none;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 2px;
+    border-radius: 1px;
+    background: var(--orange, #ff6b00);
+  }
+  .brand-type.is-typing .brand-caret {
+    display: inline-block;
+    animation: brand-blink 0.8s steps(1) infinite;
+  }
+  .brand-type.is-done .brand-caret {
+    display: none;
+  }
+  @keyframes brand-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
