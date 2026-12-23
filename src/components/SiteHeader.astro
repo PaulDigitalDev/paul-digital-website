@@ -1,5 +1,6 @@
 ---
 import Brand from "./Brand.astro";
+import { PLAY_DEVELOPER_URL } from "../data/showcase";
 
 interface Props {
   currentPath: string;
@@ -25,6 +26,7 @@ const isCurrent = (href: string) => currentPath === href || (href !== "/" && cur
           {link.label}
         </a>
       ))}
+      <a class="hd-cta" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
     </nav>
     <details class="mobile-nav">
       <summary aria-label="Toggle navigation menu">
@@ -37,6 +39,7 @@ const isCurrent = (href: string) => currentPath === href || (href !== "/" && cur
             {link.label}
           </a>
         ))}
+        <a class="hd-cta hd-cta-block" href={PLAY_DEVELOPER_URL} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
       </nav>
     </details>
   </div>
@@ -75,3 +78,28 @@ const isCurrent = (href: string) => currentPath === href || (href !== "/" && cur
     menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
   }
 </script>
+
+<style>
+  .hd-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.4rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: #0b1a4d;
+    color: #fff !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hd-cta:hover {
+    background: #16296b;
+  }
+  .mobile-links .hd-cta-block {
+    display: flex;
+    margin-top: 0.35rem;
+    min-height: 2.75rem;
+    border-radius: 0.6rem;
+  }
+</style>
