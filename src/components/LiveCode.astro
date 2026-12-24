@@ -1,0 +1,166 @@
+---
+// Small "live coding" window in the header. Decoration only: hidden from screen readers.
+// Without JavaScript, or with reduced motion, the two lines below simply stay on screen.
+---
+
+<div class="live-code" aria-hidden="true" data-live-code>
+  <div class="lc-line lc-prev"><i class="lc-k">fun</i> <i class="lc-f">main</i>() {"{"}</div>
+  <div class="lc-line lc-now"><span class="lc-text"><i class="lc-f">buildApp</i>()</span><b class="lc-caret"></b></div>
+</div>
+
+<script>
+  type Token = [kind: string, text: string];
+
+  // One entry per line of code. Kinds: k keyword, f function, s string, c comment, "" plain.
+  const lines: Token[][] = [
+    [["k", "fun "], ["f", "main"], ["", "() {"]],
+    [["k", "val "], ["", "app = "], ["f", "App"], ["", "()"]],
+    [["", "app."], ["f", "build"], ["", "()"]],
+    [["c", "// no sign-up"]],
+    [["", "app."], ["f", "ship"], ["", "("], ["s", '"Play"'], ["", ")"]],
+    [["", "}"]],
+    [["f", "Widget"], ["", "("], ["s", '"clock"'], ["", ")"]],
+    [["f", "Wallpaper"], ["", "("], ["s", '"live"'], ["", ")"]],
+    [["f", "toPdf"], ["", "("], ["s", '"photo"'], ["", ")"]],
+    [["c", "// build passed"]],
+  ];
+
+  const box = document.querySelector<HTMLElement>("[data-live-code]");
+  const prev = box?.querySelector<HTMLElement>(".lc-prev");
+  const now = box?.querySelector<HTMLElement>(".lc-now");
+  const text = box?.querySelector<HTMLElement>(".lc-text");
+
+  if (box && prev && now && text && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const draw = (target: HTMLElement, tokens: Token[], count: number) => {
+      let left = count;
+      const parts: HTMLElement[] = [];
+      for (const [kind, value] of tokens) {
+        if (left <= 0) break;
+        const part = document.createElement("i");
+        if (kind) part.className = `lc-${kind}`;
+        part.textContent = value.slice(0, left);
+        left -= value.length;
+        parts.push(part);
+      }
+      target.replaceChildren(...parts);
+    };
+    const size = (tokens: Token[]) => tokens.reduce((sum, [, value]) => sum + value.length, 0);
+
+    let line = 0;
+    let typed = 0;
+    const step = () => {
+      let wait = 400;
+      // Stand still while the tab is in the background or the window is hidden on a narrow phone.
+      if (!document.hidden && box.offsetWidth > 0) {
+        const tokens = lines[line];
+        if (typed < size(tokens)) {
+          typed += 1;
+          draw(text, tokens, typed);
+          now.scrollLeft = now.scrollWidth;
+          wait = typed === size(tokens) ? 850 : 65 + Math.random() * 75;
+        } else {
+          draw(prev, tokens, typed);
+          text.replaceChildren();
+          line = (line + 1) % lines.length;
+          typed = 0;
+          wait = 180;
+        }
+      }
+      window.setTimeout(step, wait);
+    };
+    // Let the "Paul Digital" name finish typing first.
+    window.setTimeout(step, 1800);
+  }
+</script>
+
+<style is:global>
+  .live-code {
+    display: none;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    /* Free space between the name and the Menu button. */
+    width: min(calc(100vw - 18.7rem), 14rem);
+    height: 2.5rem;
+    margin-left: auto;
+    padding: 0.3rem 0.4rem;
+    overflow: hidden;
+    border-radius: 0.55rem;
+    background: #0b1a4d;
+    color: #dbe6ff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 0.95rem;
+    pointer-events: none;
+    user-select: none;
+  }
+  .live-code .lc-line {
+    height: 0.95rem;
+    overflow: hidden;
+    white-space: pre;
+  }
+  .live-code .lc-prev {
+    opacity: 0.55;
+  }
+  .live-code i {
+    font-style: normal;
+  }
+  .live-code .lc-k {
+    color: #ff9d5c;
+  }
+  .live-code .lc-f {
+    color: #6fc3ff;
+  }
+  .live-code .lc-s {
+    color: #7fe0a8;
+  }
+  .live-code .lc-c {
+    color: #9aa8cf;
+  }
+  .live-code .lc-caret {
+    display: inline-block;
+    width: 2px;
+    height: 0.75rem;
+    margin-left: 1px;
+    vertical-align: -0.1rem;
+    background: #ff7a1a;
+    animation: lc-blink 1s steps(1) infinite;
+  }
+  @keyframes lc-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-code .lc-caret {
+      animation: none;
+    }
+  }
+  /* Narrower phones have no free space between the name and the menu. */
+  @media (min-width: 360px) {
+    .live-code {
+      display: block;
+    }
+  }
+  @media (max-width: 599px) {
+    .header-inner {
+      gap: 0.6rem;
+    }
+  }
+  @media (min-width: 600px) {
+    .live-code {
+      padding-inline: 0.65rem;
+      font-size: 0.68rem;
+    }
+  }
+  @media (min-width: 960px) {
+    .live-code {
+      width: 10.5rem;
+    }
+  }
+  @media (min-width: 1200px) {
+    .live-code {
+      width: 15rem;
+      margin-right: 1rem;
+    }
+  }
+</style>

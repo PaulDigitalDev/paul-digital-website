@@ -1,5 +1,6 @@
 ---
 import Brand from "./Brand.astro";
+import LiveCode from "./LiveCode.astro";
 import { PLAY_DEVELOPER_URL } from "../data/showcase";
 
 interface Props {
@@ -20,6 +21,7 @@ const isCurrent = (href: string) => currentPath === href || (href !== "/" && cur
 <header class="site-header">
   <div class="container header-inner">
     <Brand />
+    <LiveCode />
     <nav class="desktop-nav" aria-label="Main navigation">
       {links.map((link) => (
         <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
