@@ -5,9 +5,11 @@ interface AppPrivacy {
   /** Anchor used by links to this page. Do not rename. */
   id: string;
   name: string;
+  /** Button text when the part of the name before ":" is unclear. */
+  short?: string;
   text: string[];
-  ads: string;
-  purchases: string;
+  ads?: string;
+  purchases?: string;
 }
 
 const NO_ADS = "None";
@@ -35,10 +37,17 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
     title: "Widgets, wallpapers and launcher",
     apps: [
       {
+        id: "widget-apps",
+        name: "All our widget apps",
+        text: [
+          "This applies to Glass Widgets, Tonal Widgets, Anything Widgets and Widgets: Aesthetic & Minimal.",
+          `${WIDGET_PHOTOS} ${WEATHER}`,
+        ],
+      },
+      {
         id: "glass-widgets",
         name: "Glass Widgets: Liquid & Dark",
         text: [
-          `${WIDGET_PHOTOS} ${WEATHER}`,
           STEPS,
           `${CONTACTS} ${SHORTCUTS} The Bluetooth widget shows the name of your connected audio device, read on your device only.`,
         ],
@@ -48,21 +57,22 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
       {
         id: "tonal-widgets",
         name: "Tonal Widgets: Material You",
-        text: [`${WIDGET_PHOTOS} ${WEATHER}`, STEPS, `${CONTACTS} ${SHORTCUTS}`],
+        text: [STEPS, `${CONTACTS} ${SHORTCUTS}`],
         ads: NO_ADS,
         purchases: PAID,
       },
       {
         id: "anything-widgets",
         name: "Anything Widgets: Dot Widgets",
-        text: [`${WIDGET_PHOTOS} ${WEATHER}`, `${STEPS} ${SHORTCUTS}`],
+        text: [`${STEPS} ${SHORTCUTS}`],
         ads: NO_ADS,
         purchases: PAID,
       },
       {
         id: "aesthetic-widgets",
         name: "Widgets: Aesthetic & Minimal",
-        text: [`${WIDGET_PHOTOS} ${WEATHER}`],
+        short: "Aesthetic Widgets",
+        text: ["This app uses photos and weather only as described for all our widget apps above."],
         ads: "Banner and full-screen ads inside the app, never on widgets (Google AdMob)",
         purchases: PREMIUM,
       },
@@ -256,7 +266,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
         <h2 id="apps">Find your app</h2>
         <ul class="pp-links">
           {groups.flatMap((group) => group.apps).map((app) => (
-            <li><a href={`#${app.id}`}>{app.name.split(/[:(]/)[0].trim()}</a></li>
+            <li><a href={`#${app.id}`}>{app.short ?? app.name.split(/[:(]/)[0].trim()}</a></li>
           ))}
         </ul>
 
@@ -303,9 +313,11 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
               <section class="pp-app" id={app.id}>
                 <h4>{app.name}</h4>
                 {app.text.map((t) => <p>{t}</p>)}
-                <p class="pp-meta">
-                  <strong>Ads:</strong> {app.ads}. <strong>Purchases:</strong> {app.purchases}.
-                </p>
+                {app.ads && (
+                  <p class="pp-meta">
+                    <strong>Ads:</strong> {app.ads}. <strong>Purchases:</strong> {app.purchases}.
+                  </p>
+                )}
               </section>
             ))}
           </Fragment>

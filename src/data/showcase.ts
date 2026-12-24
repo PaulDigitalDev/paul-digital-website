@@ -114,8 +114,8 @@ export const liveApps = showcaseApps.filter((app) => !app.soon);
 
 export const showcaseCategories = [
   {
-    name: "Personalisation",
-    desc: "Live clock wallpapers, home screen widgets and a launcher.",
+    name: "Home screen",
+    desc: "Live clock wallpapers, widgets and a launcher.",
     count: "7 apps",
     href: "#apps-collection",
     external: false,
