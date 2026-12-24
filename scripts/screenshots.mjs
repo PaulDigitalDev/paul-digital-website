@@ -12,12 +12,9 @@ const fixture = path.resolve("scripts/fixture-photo.jpg");
 
 const pages = [
   { name: "home", url: "/" },
-  { name: "merge-pdf", url: "/merge-pdf/", upload: true, file: "pdf" },
-  { name: "split-pdf", url: "/split-pdf/", upload: true, file: "pdf" },
-  { name: "compress-pdf", url: "/compress-pdf/", upload: true, file: "pdf" },
-  { name: "compress-100kb", url: "/compress-pdf-to-100kb/", upload: true, file: "pdf" },
-  { name: "pdf-to-word", url: "/pdf-to-word/", upload: true, file: "pdf" },
-  { name: "word-to-pdf", url: "/word-to-pdf/" },
+  { name: "privacy", url: "/privacy/" },
+  { name: "apps", url: "/apps/" },
+  { name: "phone-check", url: "/apps/phone-check-test/" },
 ];
 const viewports = [
   { tag: "desktop", width: 1366, height: 900, isMobile: false },
