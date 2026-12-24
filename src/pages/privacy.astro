@@ -1,10 +1,233 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface AppPrivacy {
+  /** Anchor used by links to this page. Do not rename. */
+  id: string;
+  name: string;
+  text: string[];
+  ads: string;
+  purchases: string;
+}
+
+const NO_ADS = "None";
+const BANNER_ADS = "Banner and full-screen ads (Google AdMob)";
+const PAID = "Paid once on Google Play. No in-app purchases";
+const REMOVE_ADS = "Optional one-time purchase that removes ads";
+const PREMIUM = "Optional one-time Premium";
+
+const WIDGET_PHOTOS =
+  "Photos you pick for widgets are copied to the app’s private storage on your device and are not uploaded.";
+const WEATHER =
+  "Weather widgets do not use your device location. The city name you type, and then that city’s coordinates, are sent to the Open-Meteo weather service, which also receives your IP address like any web service.";
+const SHORTCUTS = "Shortcut widgets read your list of installed apps on your device only.";
+const CONTACTS =
+  "The app has no permission to read your contacts. For a contact widget, you choose one contact in Android’s picker, and only that name, number and photo are saved on your device.";
+const STEPS =
+  "The steps widget asks for the Physical activity permission to read your phone’s step counter. Step counts stay on your device, are never uploaded and are not used for ads.";
+const OWN_PHOTOS =
+  "When you make your own wallpaper, the photo you choose is cut out on your device with Google ML Kit and saved in the app’s private storage. It is not uploaded.";
+const EMAIL_REPORT =
+  "“Request a wallpaper” and “Report a problem” open your email app. A report may include the app version, Android version, device model and last error, and is sent only if you send the email.";
+
+const groups: { title: string; apps: AppPrivacy[] }[] = [
+  {
+    title: "Widgets, wallpapers and launcher",
+    apps: [
+      {
+        id: "glass-widgets",
+        name: "Glass Widgets: Liquid & Dark",
+        text: [
+          `${WIDGET_PHOTOS} ${WEATHER}`,
+          STEPS,
+          `${CONTACTS} ${SHORTCUTS} The Bluetooth widget shows the name of your connected audio device, read on your device only.`,
+        ],
+        ads: NO_ADS,
+        purchases: PAID,
+      },
+      {
+        id: "tonal-widgets",
+        name: "Tonal Widgets: Material You",
+        text: [`${WIDGET_PHOTOS} ${WEATHER}`, STEPS, `${CONTACTS} ${SHORTCUTS}`],
+        ads: NO_ADS,
+        purchases: PAID,
+      },
+      {
+        id: "anything-widgets",
+        name: "Anything Widgets: Dot Widgets",
+        text: [`${WIDGET_PHOTOS} ${WEATHER}`, `${STEPS} ${SHORTCUTS}`],
+        ads: NO_ADS,
+        purchases: PAID,
+      },
+      {
+        id: "aesthetic-widgets",
+        name: "Widgets: Aesthetic & Minimal",
+        text: [`${WIDGET_PHOTOS} ${WEATHER}`],
+        ads: "Banner and full-screen ads inside the app, never on widgets (Google AdMob)",
+        purchases: PREMIUM,
+      },
+      {
+        id: "depthly",
+        name: "Depthly: Live Clock Wallpapers",
+        text: [OWN_PHOTOS, EMAIL_REPORT],
+        ads: "Ads in the gallery and optional rewarded videos, never on the wallpaper (Google AdMob)",
+        purchases: PREMIUM,
+      },
+      {
+        id: "anime-depth",
+        name: "Anime Depth Clock Wallpapers",
+        text: [
+          OWN_PHOTOS,
+          "The tilt effect reads your phone’s gravity or motion sensor while the wallpaper is visible. Readings are not stored or sent, and you can turn the effect off in Settings.",
+          EMAIL_REPORT,
+        ],
+        ads: "Ads in the gallery and optional rewarded videos, never on the wallpaper (Google AdMob)",
+        purchases: PREMIUM,
+      },
+      {
+        id: "lumio-launcher",
+        name: "Lumio Launcher: Home Screen",
+        text: [
+          "The launcher reads the list of installed apps to show them. This list, your layout, notes and settings stay on your device. Backup files are saved only where you choose.",
+          "Accessibility service (optional): used only to lock the screen or open recent apps when you use a gesture you chose. It does not read your screen or other apps, and it collects no data. You can turn it off at any time in Android settings.",
+          "Notification access (optional): used to show badges and the notification panel. Notifications are kept in memory only while shown and are never saved or sent. You can turn it off at any time in Android settings.",
+        ],
+        ads: NO_ADS,
+        purchases: "Optional one-time Lumio Pro",
+      },
+    ],
+  },
+  {
+    title: "Documents and records",
+    apps: [
+      {
+        id: "image-to-pdf",
+        name: "Image to PDF: JPG to PDF Maker",
+        text: [
+          "Images you choose or scan are turned into PDFs on your device and are not uploaded. The document scanner is provided by Google Play services and runs on your device.",
+        ],
+        ads: BANNER_ADS,
+        purchases: PREMIUM,
+      },
+      {
+        id: "word-to-pdf",
+        name: "Word & DOCX to PDF Converter",
+        text: ["Documents you choose are converted on your device and are not uploaded."],
+        ads: BANNER_ADS,
+        purchases: REMOVE_ADS,
+      },
+      {
+        id: "receipt-scanner",
+        name: "Receipt Scanner: Tax & Expense",
+        text: [
+          "Receipt photos, the text read from them, expenses, trips and settings are stored only on your device. The camera is used only to photograph receipts, and text is read on your device with Google ML Kit. The app does not access your location, contacts or bank accounts.",
+          "Exports and backups leave your device only when you save, email or share them. Deleted receipts are removed after 30 days, or at once if you delete them permanently. Reminders are optional notifications.",
+          "The app is not tax, legal or accounting advice and is not affiliated with any tax authority.",
+        ],
+        ads: NO_ADS,
+        purchases: PREMIUM,
+      },
+      {
+        id: "cis-tax-rebate-calculator",
+        name: "Subcontractor Tax Rebate (formerly CIS Tax Rebate Calculator)",
+        text: [
+          "Contractors, payments, deductions, expenses, trips and receipt photos are stored only on your device. The app does not access your location, contacts or bank accounts, does not connect to HMRC and files nothing for you.",
+          "Exports and backups leave your device only when you save, email or share them. The optional automatic backup saves to a folder you choose.",
+          "The app gives estimates only. It is not tax advice and is not affiliated with HMRC or any tax authority.",
+        ],
+        ads: NO_ADS,
+        purchases: "Optional one-time lifetime unlock",
+      },
+    ],
+  },
+  {
+    title: "Photos and audio",
+    apps: [
+      {
+        id: "compress-image-size",
+        name: "Image Compressor in KB & MB",
+        text: [
+          "Photos you choose are processed on your device and are not uploaded. Scanning and text recognition use Google ML Kit and Google Play services on your device.",
+        ],
+        ads: BANNER_ADS,
+        purchases: PREMIUM,
+      },
+      {
+        id: "photo-exif-editor",
+        name: "Photo EXIF Editor: GPS, Date",
+        text: [
+          "Photos you choose are edited as copies on your device and are not uploaded. The app asks for access to photo location only to show and edit the GPS data saved in your photos. It does not read your device location.",
+        ],
+        ads: BANNER_ADS,
+        purchases: PREMIUM,
+      },
+      {
+        id: "wav-to-mp3",
+        name: "WAV to MP3 Converter Offline",
+        text: ["Audio files you choose are converted on your device and are not uploaded."],
+        ads: BANNER_ADS,
+        purchases: "Optional one-time purchase",
+      },
+    ],
+  },
+  {
+    title: "Battery, network and device",
+    apps: [
+      {
+        id: "wifi-analyzer",
+        name: "WiFi Analyzer: Network Tools",
+        text: [
+          "Android requires the Location permission to list nearby Wi-Fi networks. The app uses it only for that and does not send your location to us. Network and device scan results stay on your device.",
+          "The speed test exchanges random test data with Cloudflare (speed.cloudflare.com), which receives your IP address. Tools such as ping contact only the address you enter.",
+        ],
+        ads: BANNER_ADS,
+        purchases: PREMIUM,
+      },
+      {
+        id: "sharenet",
+        name: "ShareNet: Mobile WiFi Hotspot",
+        text: [
+          "Traffic from connected devices passes through your phone to the internet. ShareNet counts data per device but never logs or stores the websites, addresses or content they visit. Settings and session history stay on your device.",
+          "Nearby devices (Android 13 and newer) or Location (older versions) is used only to create the Wi-Fi network, not to read your location.",
+        ],
+        ads: "Banner, native and full-screen ads (Google AdMob)",
+        purchases: REMOVE_ADS,
+      },
+      {
+        id: "phone-check",
+        name: "Phone Check & Test: Used Phone",
+        text: [
+          "Camera, microphone, location, Bluetooth and fingerprint access are used only while you test those parts. Nothing from them is recorded, saved or sent. Test results stay on your device unless you share a report.",
+        ],
+        ads: BANNER_ADS,
+        purchases: REMOVE_ADS,
+      },
+      {
+        id: "charging-test",
+        name: "Charging Test: Charger & Cable",
+        text: [
+          "The app reads the battery information your device provides. Saved tests stay on your device, and you can delete them in History or Settings. Power figures are estimates.",
+        ],
+        ads: BANNER_ADS,
+        purchases: REMOVE_ADS,
+      },
+      {
+        id: "full-battery-alarm",
+        name: "Full Battery Charge Alarm",
+        text: [
+          "The app reads the battery information your device provides to sound the alarm. Settings and charge history stay on your device.",
+        ],
+        ads: BANNER_ADS,
+        purchases: REMOVE_ADS,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title="Paul Digital Privacy Policy"
-  description="Read the Paul Digital Privacy Policy for information about data processing, permissions, advertising, billing, and app-specific practices."
+  description="How Paul Digital apps and pauldigital.dev handle your information: what stays on your device, ads, purchases, permissions and each app's details."
   canonicalUrl="/privacy/"
 >
   <article>
@@ -12,986 +235,174 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="container">
         <span class="eyebrow">Legal information</span>
         <h1>Paul Digital Privacy Policy</h1>
-        <p>Effective Date: <time datetime="2026-12-23">December 23, 2026</time></p>
+        <p>Effective Date: <time datetime="2026-12-24">December 24, 2026</time></p>
       </div>
     </header>
 
     <div class="content-section">
       <div class="container prose">
         <p>
-          Paul Digital develops Android applications and practical digital tools. This Privacy
-          Policy explains how information may be processed when you use this website or a Paul
-          Digital app that links to this policy. Individual apps and website features may differ;
-          processing depends on the feature and service being used.
+          This policy covers the Android apps published by Paul Digital and the website pauldigital.dev.
         </p>
 
-        <h2>1. Scope</h2>
+        <h2>In short</h2>
+        <ul>
+          <li>Our apps need no account, and Paul Digital does not collect your personal data through them.</li>
+          <li>Your files, photos, records and settings stay on your device unless you share them.</li>
+          <li>Some free apps show Google AdMob ads. Google may collect data for those ads.</li>
+          <li>Purchases are handled by Google Play. We never see your payment details.</li>
+        </ul>
+
+        <h2 id="apps">Find your app</h2>
+        <ul class="pp-links">
+          {groups.flatMap((group) => group.apps).map((app) => (
+            <li><a href={`#${app.id}`}>{app.name.split(/[:(]/)[0].trim()}</a></li>
+          ))}
+        </ul>
+
+        <h2 id="app-ads">Ads in apps</h2>
         <p>
-          This policy applies to your use of the Paul Digital website and to Paul Digital apps
-          that link to this policy. Each app may have different features, permissions,
-          advertising, billing, storage, and third-party services. Review the relevant Google
-          Play listing and any disclosures shown in the app you use. This policy does not mean
-          that every app handles information in the same way.
+          Apps marked with ads below use Google AdMob. To show and measure ads, Google and its partners may collect your IP
+          address, advertising ID, device and app information, and ad interactions. Where the law requires it, such as in the
+          European Economic Area and the UK, you are asked for consent first, and you can change your choice in the app’s
+          settings. Learn more:
+          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses data in advertising</a>
+          and
+          <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener noreferrer">AdMob data disclosure</a>.
         </p>
 
-        <h2>2. Information and Data Processing</h2>
+        <h2>Purchases</h2>
         <p>
-          The information involved depends on how you use the website or a particular app.
-          Depending on the feature, it may include information you enter or content you choose
-          to process. Any processing by website hosting or app-integrated services also depends
-          on the relevant service and its disclosed practices.
-        </p>
-        <h3>A. Information processed locally on your device</h3>
-        <p>
-          Depending on an app’s features and your actions, information processed on your device
-          may include text you enter, files or images you select, audio or video files, app
-          settings, conversion history, or other locally stored records. These are examples only;
-          an individual app does not necessarily process each type of information listed.
-        </p>
-        <p>
-          When an app processes information locally, that information may remain on your device
-          unless you explicitly share, upload, or otherwise transfer it using the app or your
-          device.
+          Google Play processes all payments. The app only checks with Google Play whether you own a purchase and may keep that
+          result on your device. Our in-app purchases are one-time, not subscriptions.
         </p>
 
-        <h3>B. Information processed by third-party services</h3>
+        <h2>Permissions</h2>
         <p>
-          Some apps may use third-party services for functions such as Google Play distribution
-          and billing, or advertising through Google AdMob when integrated. The services used
-          depend on the app and its published configuration. A third-party service may process
-          information under its own privacy terms and policies.
+          Apps ask only for permissions a feature needs, and you can change them at any time in Android settings.
         </p>
 
-        <h3 id="analytics">C. Website analytics (Google Analytics)</h3>
+        <h2>Sharing, storage and deletion</h2>
         <p>
-          With your permission, this website uses Google Analytics 4, a service of Google, to
-          measure visits and understand which pages are used. Analytics is off until you choose
-          Accept in the banner; if you decline, Google Analytics is not loaded. You can change
-          your choice at any time using the “Analytics choices” link in the footer.
+          We do not receive the data stored by our apps, so we do not share it. Data goes to another company only in the cases
+          named on this page: Google (ads, purchases and Play services), Open-Meteo (weather) and Cloudflare (speed test and
+          website). They handle it under their own policies.
         </p>
         <p>
-          When enabled, Google Analytics may collect page addresses and titles, referrer,
-          approximate location, browser and device information, and interaction events, and may
-          set cookies or similar identifiers. Google Signals and ad personalization are turned
-          off. The file names, file contents and image metadata of files you process with our
-          tools are handled in your browser and are not sent to Analytics. See
-          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
-            how Google uses data from sites that use its services
-          </a>.
+          App data is kept in the app’s private storage until you delete it in the app, clear the app’s data or uninstall it.
+          Files you exported or shared are not removed. Connections our apps make to these services are encrypted. No method of
+          storage or transmission is completely secure.
         </p>
+        <p>If you email us, we use your message and address only to reply and to help you.</p>
 
-        <h2>3. Advertising</h2>
-        <p>
-          Some Paul Digital apps may display advertisements using Google AdMob. Not every app
-          contains advertising. If AdMob is enabled in an app, Google and its advertising
-          technology may process information in connection with advertising in accordance with
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-            Google’s Privacy Policy
-          </a>
-          and other applicable Google policies. Premium versions or purchases may remove
-          advertisements where applicable.
-        </p>
+        <h2 id="app-details">App details</h2>
+        {groups.map((group) => (
+          <Fragment>
+            <h3>{group.title}</h3>
+            {group.apps.map((app) => (
+              <section class="pp-app" id={app.id}>
+                <h4>{app.name}</h4>
+                {app.text.map((t) => <p>{t}</p>)}
+                <p class="pp-meta">
+                  <strong>Ads:</strong> {app.ads}. <strong>Purchases:</strong> {app.purchases}.
+                </p>
+              </section>
+            ))}
+          </Fragment>
+        ))}
 
-        <h3 id="website-advertising">Website advertising (Google AdSense)</h3>
+        <h2 id="website">This website</h2>
+        <h3>Web tools</h3>
         <p>
-          This website may show advertisements served by Google AdSense. Third-party vendors,
-          including Google, use cookies to serve ads based on a user’s prior visits to this website
-          or other websites. Google’s use of advertising cookies enables it and its partners to
-          serve ads to you based on your visits to this site and/or other sites on the Internet.
+          Files you open with our web tools are processed in your browser and are not uploaded. Their names and contents are
+          not sent to analytics or advertising services.
+        </p>
+        <h3 id="analytics">Analytics</h3>
+        <p>
+          With your permission, this website uses Google Analytics 4 to see which pages are used. It is off until you choose
+          Accept. It may then collect page addresses, referrer, approximate location, browser and device information, and
+          interactions, and may set cookies. Google Signals and ad personalization are off. You can change your choice with
+          “Analytics choices” in the footer. See
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from sites that use its services</a>.
+        </p>
+        <h3 id="website-advertising">Advertising</h3>
+        <p>
+          This website may show Google AdSense ads. Third-party vendors, including Google, use cookies to serve ads based on
+          your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners
+          to serve ads based on those visits.
         </p>
         <p>
-          You may opt out of personalised advertising by visiting
-          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.
-          You can also opt out of some third-party vendors’ use of cookies for personalised
-          advertising at
+          You can opt out of personalised ads in
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>
+          or at
           <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.
-          Where required by law, for example for visitors in the European Economic Area, the
-          United Kingdom and Switzerland, you will be asked for consent before personalised ads are
-          shown, and you can change that choice later. Learn more about
-          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses data in advertising</a>.
+          Where required by law, such as in the European Economic Area, the UK and Switzerland, you are asked for consent before
+          personalised ads are shown.
         </p>
+        <h3>Hosting</h3>
         <p>
-          Advertising services do not receive the files you open with our web tools or their
-          contents. Those files are processed in your browser and are not uploaded.
+          The website is hosted on Cloudflare, which processes technical information such as your IP address, browser details
+          and requested pages to deliver and protect the site. See
+          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare’s Privacy Policy</a>.
         </p>
 
-        <h2>4. Google Play Billing</h2>
+        <h2>Third-party policies</h2>
         <p>
-          Some apps may offer optional in-app purchases or premium products through Google Play
-          Billing. Purchases are processed by Google Play, rather than directly by Paul Digital.
-          The availability of purchases depends on the particular app.
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a> ·
+          <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo</a> ·
+          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>
         </p>
 
-        <h2>5. App Permissions</h2>
+        <h2>Children</h2>
         <p>
-          An app requests permissions when needed for its functionality. Depending on the app,
-          permissions may relate to photos, media or files; the camera; network or Wi-Fi
-          information; notifications; or other device capabilities. Permissions depend on each
-          app’s functionality. You can review and manage permissions in Android settings, subject
-          to the options available for your device and Android version.
+          Our apps are made for a general audience, not directed at children under 13, and we do not knowingly collect personal
+          information from children.
         </p>
 
-        <h2>6. File and Content Processing</h2>
-        <p>
-          Some apps process content you choose, which may include images, PDF files, audio,
-          video, or text. The types of content and the way it is processed differ by app.
-          A file being processed by an app does not by itself mean that the file is uploaded to
-          a server. Check the relevant app listing and in-app disclosures for details about that
-          app.
-        </p>
-
-        <h2>7. Data Storage</h2>
-        <p>
-          Depending on the app, information may be stored locally on your device to provide app
-          functionality. Examples may include settings, preferences, recent files, locally
-          generated documents, and application state. You can generally manage or delete locally
-          stored content through the app or your Android device, depending on the app and the
-          type of content.
-        </p>
-
-        <h2>8. Data Sharing</h2>
-        <p>
-          Depending on the app and its features, information may be shared with or processed by
-          third-party service providers for functionality, advertising, billing, security, or
-          another purpose disclosed for that app. The services and information involved vary by
-          app; review its disclosures and the applicable third-party policies.
-        </p>
-
-        <h2>9. Children’s Privacy</h2>
-        <p>
-          Paul Digital apps may be intended for different audiences; this policy does not state
-          that every app is designed for children. Apps intended for general audiences are not
-          knowingly designed to collect personal information from children in violation of
-          applicable laws.
-        </p>
-
-        <h2>10. Security</h2>
-        <p>
-          Reasonable measures are used to protect information handled by Paul Digital apps and
-          services. No electronic system or method of transmission or storage can be guaranteed
-          completely secure.
-        </p>
-
-        <h2>11. Data Retention and Deletion</h2>
-        <p>
-          Retention depends on the type of information and the specific app. You may generally
-          delete locally stored files or data through the app or your device. For information
-          processed by third-party services, retention is governed by the applicable third
-          party’s policies.
-        </p>
-
-        <h2>12. Third-Party Services</h2>
-        <p>
-          Some apps may use third-party services, which can include Google Play for app
-          distribution or billing and Google AdMob for advertising where integrated. The services
-          used vary by app. For information about Google’s data practices, see
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-            Google’s Privacy Policy
-          </a>.
-        </p>
-        <p>
-          Depending on the app, these can also include Google ML Kit, which runs on your device
-          (for example, Depthly’s subject cut-out), and the Open-Meteo weather service for
-          weather widgets, as described in the app-specific sections below.
-        </p>
-        <p>
-          This website is hosted on Cloudflare. To deliver pages and protect the site against
-          abuse, Cloudflare processes technical information such as your IP address, browser
-          details and the pages requested. See
-          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">
-            Cloudflare’s Privacy Policy
-          </a>.
-        </p>
-
-        <h2>13. App-Specific Information</h2>
-        <p>
-          Because Paul Digital publishes different types of applications, individual apps may
-          have different permissions, features, advertising behavior, storage behavior, and
-          third-party services. The table below summarizes the currently published apps and apps that are about to be released. Actual
-          behavior depends on the specific app and its published version. Consult the relevant
-          Google Play listing and applicable in-app disclosures for current app-specific
-          information.
-        </p>
-        <div
-          role="region"
-          aria-label="App-specific privacy information"
-          tabindex="0"
-          style="max-width: 100%; overflow-x: auto; margin-top: 1rem;"
-        >
-          <table style="width: 100%; min-width: 42rem; border-collapse: collapse; text-align: left;">
-            <thead>
-              <tr>
-                <th scope="col" style="padding: 0.65rem; border: 1px solid var(--border);">App</th>
-                <th scope="col" style="padding: 0.65rem; border: 1px solid var(--border);">Purpose</th>
-                <th scope="col" style="padding: 0.65rem; border: 1px solid var(--border);">File access</th>
-                <th scope="col" style="padding: 0.65rem; border: 1px solid var(--border);">Advertising</th>
-                <th scope="col" style="padding: 0.65rem; border: 1px solid var(--border);">Billing</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Compress Image Size
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Reducing photo file size</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">User-selected images as required by the app</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if enabled in the published version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if offered in the published version</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  JPG to PDF Converter
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Image/photo to PDF conversion</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">User-selected images/files as required by the app</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if enabled in the published version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if offered in the published version</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Receipt Scanner &amp; Tax Expenses
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Receipt scanning and expense records</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Camera photos and images or PDFs you choose; stored on your device</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">None</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Optional one-time Premium purchase via Google Play Billing</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Photo EXIF Editor : GPS, Date
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Viewing and editing photo metadata</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">User-selected photos as required by the app</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if enabled in the published version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if offered in the published version</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  WiFi Analyzer &amp; Scanner
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Wi-Fi network analysis</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Wi-Fi and network information supplied by the device (see Section 5)</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if enabled in the published version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if offered in the published version</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Word to PDF Converter
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Word document to PDF conversion</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">User-selected documents as required by the app</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if enabled in the published version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if offered in the published version</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Charging Test – Charger &amp; Cable
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Battery and charging tests</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">None; reads battery information supplied by the device</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Banner ads via Google AdMob in the free version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Optional lifetime ad-removal purchase via Google Play Billing</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  ShareNet – WiFi Mobile Hotspot
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Mobile hotspot and internet sharing</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Network and hotspot information supplied by the device (see Section 5)</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if enabled in the published version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if offered in the published version</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Used Phone Checker
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Phone hardware and condition tests</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Device and sensor information supplied by the device; some tests may ask for permissions such as camera or microphone (see Section 5)</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if enabled in the published version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if offered in the published version</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Full Battery Charge Alarm
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Alerting when the battery is full</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">None; reads battery information supplied by the device</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if enabled in the published version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if offered in the published version</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  WAV to MP3 Converter
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Audio conversion</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">User-selected audio files as required by the app</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if enabled in the published version</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Only if offered in the published version</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  CIS Tax Rebate Calculator
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">CIS income, expense and mileage records and tax refund estimates for UK subcontractors</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Receipt photos you take or choose; backup and export files you create; all stored on your device</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">None</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Optional one-time lifetime unlock via Google Play Billing</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Depthly: Live Clock Wallpapers
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Live wallpapers with a clock behind the photo subject</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Photos you choose for Make your own; processed and stored on your device</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Native ads and optional rewarded videos via Google AdMob</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Optional one-time Premium purchase via Google Play Billing</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Anime Depth Clock Wallpapers
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Original anime live wallpapers with a clock behind the character, 3D tilt and falling effects</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Photos you choose for Make your own; processed and stored on your device</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Native ads and optional rewarded videos via Google AdMob</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Optional one-time Premium purchase via Google Play Billing</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Tonal Widgets: Material You
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Home screen widgets</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Photos and contacts you pick for widgets; stored on your device</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">None</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Paid app; no in-app purchases</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Anything Widgets: Dot Widgets
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Dot-matrix home screen widgets</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Photos you pick for widgets; stored on your device</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">None</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Paid app; no in-app purchases</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Widgets: Aesthetic &amp; Minimal
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Home screen widgets</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Photos you pick for widgets; stored on your device</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Banner and interstitial ads inside the app (never on widgets) via Google AdMob</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Optional one-time Premium purchase via Google Play Billing</td>
-              </tr>
-              <tr>
-                <th scope="row" style="padding: 0.65rem; border: 1px solid var(--border);">
-                  Lumio Launcher: Home Screen
-                </th>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Android home screen launcher</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Backup files you create or choose; optional notification access for badges</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">None</td>
-                <td style="padding: 0.65rem; border: 1px solid var(--border);">Optional one-time Lumio Pro purchase via Google Play Billing</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          App-specific disclosures may be updated as new applications are published. Apps in
-          earlier stages of development are not listed here.
-        </p>
-
-        <h3 id="charging-test">Charging Test – Charger &amp; Cable</h3>
-        <p>
-          This section applies to the Android app <strong>Charging Test – Charger &amp; Cable</strong>,
-          developed by Paul Digital. It supplements the rest of this policy.
-        </p>
-
-        <h4>Battery information</h4>
-        <p>
-          The app displays battery information that your device makes available, such as battery
-          percentage, charging status, current, voltage, and temperature. These readings come from
-          your device and depend on its hardware and software. Some devices do not report every
-          value, and some values may be approximate or unavailable. Power figures shown by the app
-          are estimates calculated from the device’s own current and voltage readings; they are
-          not a measurement of your charger’s or cable’s output.
-        </p>
-
-        <h4>Test sessions and history</h4>
-        <p>
-          When you save a test, its name, time, duration and summary figures are stored locally on
-          your device. The app does not require an account. You can delete a single saved test from
-          its details screen in History, or delete all saved tests using Clear History in Settings.
-          Deleted tests cannot be recovered. Uninstalling the app also removes its locally stored
-          data from your device.
-        </p>
-
-        <h4>Advertising and consent (Google AdMob)</h4>
-        <p>
-          The free version of the app shows a banner ad on the History screen using Google AdMob and
-          the Google Mobile Ads SDK. Ads are not shown on the test screen. To load and show ads,
-          Google and its ad partners may collect and process data from your device, such as your IP
-          address, device and app information, advertising ID, and ad interactions. This processing
-          is handled by Google under its own policies. See:
-        </p>
-        <ul>
-          <li>
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
-          </li>
-          <li>
-            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses data in advertising</a>
-          </li>
-          <li>
-            <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK: Google Play data disclosure</a>
-          </li>
-          <li>
-            <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">AdMob help: how AdMob uses data</a>
-          </li>
-        </ul>
-        <p>
-          In some regions, such as the European Economic Area and the United Kingdom, Google’s
-          consent form is shown so you can make a choice before ads are requested. Where it
-          applies, you can review or change your choice later using “Ad privacy choices” in the
-          app’s Settings. If consent is not given where it is required, the app does not request
-          ads. Your consent choices relate to advertising and do not affect the app’s battery tests.
-        </p>
-
-        <h4>Ad removal and Google Play Billing</h4>
-        <p>
-          The app offers an optional one-time lifetime purchase to remove ads. It is not a
-          subscription. The purchase is processed by Google Play Billing. The app checks with Google
-          Play whether the purchase has been made; it does not store the purchase status itself.
-          Payment details are handled by Google Play. See the
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
-        </p>
-
-        <h4>Privacy questions</h4>
-        <p>
-          For privacy questions about this app, contact
-          <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
-        </p>
-
-        <h3 id="receipt-scanner">Receipt Scanner &amp; Tax Expenses</h3>
-        <p>
-          This section applies to the Android app <strong>Receipt Scanner &amp; Tax Expenses</strong>,
-          developed by Paul Digital. It supplements the rest of this policy. The app works offline
-          and does not require an account.
-        </p>
-
-        <h4>Receipts and records stay on your device</h4>
-        <p>
-          Receipt photos, the text read from them, amounts, dates, merchants, categories, notes,
-          folders, businesses, mileage trips, budgets and settings are stored only on your device.
-          Paul Digital does not receive, upload or store them. The app does not access your
-          location, contacts or bank accounts.
-        </p>
-
-        <h4>Camera and text recognition</h4>
-        <p>
-          The camera is used only to photograph receipts. Text is read on your device using
-          Google ML Kit. The optional document scanner is provided through Google Play services and
-          also runs on your device. You may also choose images or PDF files from your device to add
-          as receipts. Images and recognized text are not uploaded by the app.
-        </p>
-
-        <h4>Notifications</h4>
-        <p>
-          Notifications are optional. The app can send a weekly reminder to scan receipts and alerts
-          before a return or warranty deadline that you set. You can turn them off in the app or in
-          Android settings.
-        </p>
-
-        <h4>Exports and backups</h4>
-        <p>
-          CSV, Excel, PDF, ZIP and backup files are created on your device. They leave your device
-          only when you choose to save, email or share them, for example with another app or with your
-          accountant. Once shared, the file is handled by the app or person you shared it with.
-        </p>
-
-        <h4>No advertising or analytics</h4>
-        <p>
-          The app contains no advertising and no analytics or tracking SDKs, and it does not use the
-          advertising ID.
-        </p>
-
-        <h4>Premium purchase and Google Play Billing</h4>
-        <p>
-          Premium is an optional one-time purchase, not a subscription. It is processed by Google
-          Play Billing. Payment details are handled by Google Play. See the
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
-        </p>
-
-        <h4>Deleting your data</h4>
-        <p>
-          Deleted receipts stay in Recently deleted for 30 days and are then removed. You can also
-          delete them permanently at any time. Uninstalling the app removes its locally stored data
-          from your device. Files you have already exported or shared are not removed by uninstalling.
-        </p>
-
-        <h4>Not tax advice</h4>
-        <p>
-          The app helps you organize records. It is not tax, legal or accounting advice and is not
-          affiliated with any tax authority.
-        </p>
-
-        <h4>Privacy questions</h4>
-        <p>
-          For privacy questions about this app, contact
-          <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
-        </p>
-
-        <h3 id="cis-tax-rebate-calculator">CIS Tax Rebate Calculator</h3>
-        <p>
-          This section applies to the Android app <strong>CIS Tax Rebate Calculator</strong>,
-          developed by Paul Digital for self-employed construction subcontractors in the UK. It
-          supplements the rest of this policy. The app works offline and does not require an account.
-        </p>
-
-        <h4>Your records stay on your device</h4>
-        <p>
-          Contractors, payments, CIS deductions, payment statement figures, expenses, mileage trips,
-          receipt photos, estimates and settings are stored only on your device. Paul Digital does not
-          receive, upload or store them. The app does not access your location, contacts or bank
-          accounts, and mileage is entered by you. It does not connect to HMRC and does not file
-          anything on your behalf.
-        </p>
-
-        <h4>Receipt photos</h4>
-        <p>
-          You can attach a photo to an expense by taking one with your device camera or choosing one
-          from your device. Photos are saved in the app’s private storage on your device and are not
-          uploaded by the app.
-        </p>
-
-        <h4>Exports and backups</h4>
-        <p>
-          PDF, CSV, Excel, ZIP, accounting-software import files and backup files are created on your
-          device. They leave your device only when you choose to save them to a folder, email them or
-          share them with another app, for example Google Drive or your accountant. Once shared, the
-          file is handled by the app or person you shared it with. The optional automatic backup
-          saves a copy to a folder you choose on your device and keeps the most recent copies.
-        </p>
-
-        <h4>No advertising or analytics</h4>
-        <p>
-          The app contains no advertising and no analytics or tracking SDKs, and it does not use the
-          advertising ID.
-        </p>
-
-        <h4>Unlock purchase and Google Play Billing</h4>
-        <p>
-          Some features are available through an optional one-time lifetime unlock. It is not a
-          subscription. The purchase is processed by Google Play Billing, and payment details are
-          handled by Google Play. The app checks with Google Play whether the purchase has been made
-          and keeps a copy of the result on your device so that it can work offline. See the
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
-        </p>
-
-        <h4>Deleting your data</h4>
-        <p>
-          You can delete contractors, payments, expenses and trips inside the app. Uninstalling the
-          app removes its locally stored data from your device. Files you have already exported,
-          backed up or shared are not removed by uninstalling.
-        </p>
-
-        <h4>Estimates only, not tax advice</h4>
-        <p>
-          The app provides records and estimates only. It is not tax, legal or accounting advice and
-          is not affiliated with HMRC or any tax authority. Check figures with HMRC or a qualified
-          adviser before making a claim.
-        </p>
-
-        <h4>Privacy questions</h4>
-        <p>
-          For privacy questions about this app, contact
-          <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
-        </p>
-
-        <h3 id="depthly">Depthly: Live Clock Wallpapers</h3>
-        <p>
-          This section applies to the Android app <strong>Depthly: Live Clock Wallpapers</strong>, developed by Paul Digital.
-          It supplements the rest of this policy. The app does not require an account.
-        </p>
-
-        <h4>Wallpapers and settings</h4>
-        <p>
-          Your applied wallpaper, clock style, favourites, unlocked wallpapers and settings are stored
-          only on your device. The live wallpaper draws on your device and does not send anything
-          while it runs.
-        </p>
-
-        <h4>Make your own (your photos)</h4>
-        <p>
-          When you choose a photo from your device, the app separates the subject from the background
-          using Google ML Kit subject segmentation, which runs on your device through Google Play
-          services. The photo and the cut-out are saved in the app’s private storage on your device.
-          Paul Digital does not receive or upload your photos.
-        </p>
-
-        <h4>Wallpaper requests and problem reports</h4>
-        <p>
-          “Request a wallpaper” and “Report a problem” open your email app with a message addressed to
-          Paul Digital. A problem report may include the app version, your Android version, device
-          model and the last error message so that we can fix it. Nothing is sent unless you choose to
-          send the email.
-        </p>
-
-        <h4>Advertising and consent (Google AdMob)</h4>
-        <p>
-          The free version shows native ad cards between wallpapers in the gallery, and optional rewarded videos that you can choose to watch to unlock a premium wallpaper. Ads are never shown on the wallpaper itself. To load and show ads, Google and its ad partners may collect and process data
-          from your device, such as your IP address, device and app information, advertising ID, and
-          ad interactions. This processing is handled by Google under its own policies:
-        </p>
-        <ul>
-          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
-          <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses data in advertising</a></li>
-          <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK: Google Play data disclosure</a></li>
-        </ul>
-        <p>
-          In some regions, such as the European Economic Area and the United Kingdom, Google’s
-          consent form is shown so you can make a choice before ads are requested. You can review or
-          change your choice later using “Ad privacy choices” in the app’s Settings. Premium removes
-          ads.
-        </p>
-
-        <h4>Premium and Google Play Billing</h4>
-        <p>
-          Premium is an optional one-time purchase, not a subscription. It is processed by Google Play
-          Billing, and payment details are handled by Google Play. The app checks with Google Play
-          whether the purchase has been made and keeps a copy of the result on your device. See the
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
-        </p>
-
-        <h4>Deleting your data</h4>
-        <p>
-          You can delete your own creations in the app. Uninstalling the app removes all of its
-          locally stored data, including your creations, from your device.
-        </p>
-
-        <h4>Privacy questions</h4>
-        <p>
-          For privacy questions about this app, contact
-          <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
-        </p>
-
-        <h3 id="anime-depth">Anime Depth Clock Wallpapers</h3>
-        <p>
-          This section applies to the Android app <strong>Anime Depth Clock Wallpapers</strong>, developed by Paul Digital.
-          It supplements the rest of this policy. The app does not require an account.
-        </p>
-
-        <h4>Wallpapers and settings</h4>
-        <p>
-          Your applied wallpaper, clock style, favourites, unlocked wallpapers and settings are stored
-          only on your device. The live wallpaper draws on your device and does not send anything
-          while it runs.
-        </p>
-
-        <h4>3D tilt effect (motion sensor)</h4>
-        <p>
-          To move the wallpaper when you tilt your phone, the app reads the phone’s gravity or motion
-          sensor while the wallpaper is visible on your screen. The readings are used only on your
-          device to draw the effect; they are not stored or sent anywhere. You can turn the effect off
-          in Settings, and it stops in Battery Saver.
-        </p>
-
-        <h4>Make your own (your photos)</h4>
-        <p>
-          When you choose a photo from your device, the app separates the subject from the background
-          using Google ML Kit subject segmentation, which runs on your device through Google Play
-          services. The photo and the cut-out are saved in the app’s private storage on your device.
-          Paul Digital does not receive or upload your photos.
-        </p>
-
-        <h4>Wallpaper requests and problem reports</h4>
-        <p>
-          “Request a wallpaper” and “Report a problem” open your email app with a message addressed to
-          Paul Digital. A problem report may include the app version, your Android version, device
-          model and the last error message so that we can fix it. Nothing is sent unless you choose to
-          send the email.
-        </p>
-
-        <h4>Advertising and consent (Google AdMob)</h4>
-        <p>
-          The free version shows native ad cards between wallpapers in the gallery, and optional rewarded videos that you can choose to watch to unlock a premium wallpaper. Ads are never shown on the wallpaper itself. To load and show ads, Google and its ad partners may collect and process data
-          from your device, such as your IP address, device and app information, advertising ID, and
-          ad interactions. This processing is handled by Google under its own policies:
-        </p>
-        <ul>
-          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
-          <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses data in advertising</a></li>
-          <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK: Google Play data disclosure</a></li>
-        </ul>
-        <p>
-          In some regions, such as the European Economic Area and the United Kingdom, Google’s
-          consent form is shown so you can make a choice before ads are requested. You can review or
-          change your choice later using “Ad privacy choices” in the app’s Settings. Premium removes
-          ads.
-        </p>
-
-        <h4>Premium and Google Play Billing</h4>
-        <p>
-          Premium is an optional one-time purchase, not a subscription. It is processed by Google Play
-          Billing, and payment details are handled by Google Play. The app checks with Google Play
-          whether the purchase has been made and keeps a copy of the result on your device. See the
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
-        </p>
-
-        <h4>Deleting your data</h4>
-        <p>
-          You can delete your own creations in the app. Uninstalling the app removes all of its
-          locally stored data, including your creations, from your device.
-        </p>
-
-        <h4>Privacy questions</h4>
-        <p>
-          For privacy questions about this app, contact
-          <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
-        </p>
-
-        <h3 id="tonal-widgets">Tonal Widgets: Material You</h3>
-        <p>
-          This section applies to the Android app <strong>Tonal Widgets: Material You</strong>, developed by Paul Digital.
-          It supplements the rest of this policy. The app does not require an account.
-        </p>
-
-        <h4>Photos</h4>
-        <p>
-          Photos you pick for photo or profile widgets are copied into the app’s private storage on
-          your device so the widget can show them. They are not uploaded.
-        </p>
-
-        <h4>Contacts</h4>
-        <p>
-          The app does not ask for permission to read your contacts. When you add a contact widget,
-          Android’s contact picker lets you choose one contact, and only that contact’s name, phone
-          number and photo are saved on your device. Tapping the widget opens your phone or messages
-          app.
-        </p>
-
-        <h4>App shortcuts</h4>
-        <p>
-          Shortcut widgets read the list of installed apps and their icons on your device to show
-          them. This list is not sent anywhere.
-        </p>
-
-        <h4>Weather</h4>
-        <p>
-          Weather widgets use the free Open-Meteo service. The app does not access your device
-          location. You type a city name, which is sent to Open-Meteo’s search service to find it,
-          and the city’s coordinates are then sent to Open-Meteo to get the forecast. Like any web
-          service, Open-Meteo also receives your IP address. No account or identifier is sent. See
-          <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo’s terms and privacy information</a>.
-        </p>
-
-        <h4>Steps</h4>
-        <p>
-          If you add a steps widget, the app asks for the Physical activity permission to read your
-          device’s step counter. Step counts are read and stored on your device only and are never
-          uploaded.
-        </p>
-
-        <h4>No advertising or analytics</h4>
-        <p>
-          The app contains no advertising and no analytics or tracking SDKs, and it does not use the
-          advertising ID.
-        </p>
-
-        <h4>Paid app</h4>
-        <p>
-          The app is paid for once on Google Play. It has no in-app purchases. Payment is handled by
-          Google Play.
-        </p>
-
-        <h4>Deleting your data</h4>
-        <p>
-          Removing a widget deletes its settings. Uninstalling the app removes all of its locally
-          stored data, including copied photos, from your device.
-        </p>
-
-        <h4>Privacy questions</h4>
-        <p>
-          For privacy questions about this app, contact
-          <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
-        </p>
-
-        <h3 id="anything-widgets">Anything Widgets: Dot Widgets</h3>
-        <p>
-          This section applies to the Android app <strong>Anything Widgets: Dot Widgets</strong>, developed by Paul Digital.
-          It supplements the rest of this policy. The app does not require an account.
-        </p>
-
-        <h4>Photos</h4>
-        <p>
-          Photos you pick for photo or profile widgets are copied into the app’s private storage on
-          your device so the widget can show them. They are not uploaded.
-        </p>
-
-        <h4>Weather</h4>
-        <p>
-          Weather widgets use the free Open-Meteo service. The app does not access your device
-          location. You type a city name, which is sent to Open-Meteo’s search service to find it,
-          and the city’s coordinates are then sent to Open-Meteo to get the forecast. Like any web
-          service, Open-Meteo also receives your IP address. No account or identifier is sent. See
-          <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo’s terms and privacy information</a>.
-        </p>
-
-        <h4>Steps</h4>
-        <p>
-          If you add a steps widget, the app asks for the Physical activity permission to read your
-          device’s step counter. Step counts are read and stored on your device only and are never
-          uploaded.
-        </p>
-
-        <h4>No advertising or analytics</h4>
-        <p>
-          The app contains no advertising and no analytics or tracking SDKs, and it does not use the
-          advertising ID.
-        </p>
-
-        <h4>Paid app</h4>
-        <p>
-          The app is paid for once on Google Play. It has no in-app purchases. Payment is handled by
-          Google Play.
-        </p>
-
-        <h4>Deleting your data</h4>
-        <p>
-          Removing a widget deletes its settings. Uninstalling the app removes all of its locally
-          stored data, including copied photos, from your device.
-        </p>
-
-        <h4>Privacy questions</h4>
-        <p>
-          For privacy questions about this app, contact
-          <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
-        </p>
-
-        <h3 id="aesthetic-widgets">Widgets: Aesthetic &amp; Minimal</h3>
-        <p>
-          This section applies to the Android app <strong>Widgets: Aesthetic &amp; Minimal</strong>, developed by Paul Digital.
-          It supplements the rest of this policy. The app does not require an account.
-        </p>
-
-        <h4>Photos</h4>
-        <p>
-          Photos you pick for photo or profile widgets are copied into the app’s private storage on
-          your device so the widget can show them. They are not uploaded.
-        </p>
-
-        <h4>Weather</h4>
-        <p>
-          Weather widgets use the free Open-Meteo service. The app does not access your device
-          location. You type a city name, which is sent to Open-Meteo’s search service to find it,
-          and the city’s coordinates are then sent to Open-Meteo to get the forecast. Like any web
-          service, Open-Meteo also receives your IP address. No account or identifier is sent. See
-          <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo’s terms and privacy information</a>.
-        </p>
-
-        <h4>Advertising and consent (Google AdMob)</h4>
-        <p>
-          The free version shows banner ads and occasional interstitial ads inside the app. Ads are never shown on your home screen widgets. To load and show ads, Google and its ad partners may collect and process data
-          from your device, such as your IP address, device and app information, advertising ID, and
-          ad interactions. This processing is handled by Google under its own policies:
-        </p>
-        <ul>
-          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
-          <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses data in advertising</a></li>
-          <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK: Google Play data disclosure</a></li>
-        </ul>
-        <p>
-          In some regions, such as the European Economic Area and the United Kingdom, Google’s
-          consent form is shown so you can make a choice before ads are requested. You can review or
-          change your choice later using “Ad privacy choices” in the app’s Settings. Premium removes
-          ads.
-        </p>
-
-        <h4>Premium and Google Play Billing</h4>
-        <p>
-          Premium is an optional one-time purchase, not a subscription. It is processed by Google Play
-          Billing, and payment details are handled by Google Play. The app checks with Google Play
-          whether the purchase has been made and keeps a copy of the result on your device. See the
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
-        </p>
-
-        <h4>Deleting your data</h4>
-        <p>
-          Removing a widget deletes its settings. Uninstalling the app removes all of its locally
-          stored data, including copied photos, from your device.
-        </p>
-
-        <h4>Privacy questions</h4>
-        <p>
-          For privacy questions about this app, contact
-          <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
-        </p>
-
-        <h3 id="lumio-launcher">Lumio Launcher: Home Screen</h3>
-        <p>
-          This section applies to the Android app <strong>Lumio Launcher: Home Screen</strong>, developed by Paul Digital.
-          It supplements the rest of this policy. The app does not require an account and contains no advertising and no analytics or tracking SDKs.
-        </p>
-
-        <h4>Your home screen stays on your device</h4>
-        <p>
-          The launcher reads the list of apps installed on your device to show them, and stores your
-          layout, folders, notes, widgets and settings only on your device. Paul Digital does not
-          receive this information.
-        </p>
-
-        <h4>Notification access (optional)</h4>
-        <p>
-          If you turn on notification badges or the notification panel, Android asks you to grant
-          notification access. The launcher then reads your current notifications to show badge
-          counts and the notification list. Notification content is kept in memory only while shown
-          and is never saved or sent anywhere. You can turn this off at any time in Android settings.
-        </p>
-
-        <h4>Accessibility service (optional)</h4>
-        <p>
-          If you choose to use the “lock screen” or “recent apps” gestures, Android asks you to turn on
-          Lumio’s accessibility service. It is used only to perform those two actions. It does not read
-          the content of your screen or other apps, and it collects no data.
-        </p>
-
-        <h4>Backups</h4>
-        <p>
-          Backups are saved as a file in a location you choose and are restored from a file you
-          choose. They leave your device only if you move or share the file yourself.
-        </p>
-
-        <h4>Lumio Pro and Google Play Billing</h4>
-        <p>
-          Lumio Pro is an optional one-time purchase, not a subscription. It is processed by Google Play
-          Billing, and payment details are handled by Google Play. The app checks with Google Play
-          whether the purchase has been made and keeps a copy of the result on your device. See the
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
-        </p>
-
-        <h4>Deleting your data</h4>
-        <p>
-          You can reset the home screen layout in Settings. Uninstalling the app removes all of its locally
-          stored data from your device. Backup files you saved are not removed by uninstalling.
-        </p>
-
-        <h4>Privacy questions</h4>
-        <p>
-          For privacy questions about this app, contact
-          <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
-        </p>
-
-        <h2>14. Changes to This Privacy Policy</h2>
-        <p>
-          This policy may be updated when apps, services, legal requirements, or data practices
-          change. The effective date at the top of this page indicates when this version took
-          effect. Please review this page for the current version.
-        </p>
+        <h2>Changes</h2>
+        <p>We update this page when our apps or practices change. The date at the top shows the current version.</p>
 
-        <h2>15. Contact</h2>
+        <h2>Contact</h2>
         <p>
-          For privacy questions, app support, bug reports, or other inquiries about this
-          policy, contact Paul Digital at
+          For privacy questions or requests, email Paul Digital at
           <a href="mailto:askpaulonline@gmail.com">askpaulonline@gmail.com</a>.
         </p>
       </div>
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .pp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .pp-links li {
+    margin: 0;
+  }
+  .pp-links a {
+    display: block;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.92em;
+    text-decoration: none;
+  }
+  .pp-app {
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 6rem;
+  }
+  .pp-app h4 {
+    margin: 0 0 0.35rem;
+  }
+  .pp-app p {
+    margin: 0 0 0.5rem;
+  }
+  .pp-meta {
+    font-size: 0.92em;
+  }
+</style>

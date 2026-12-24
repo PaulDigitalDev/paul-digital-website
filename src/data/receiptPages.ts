@@ -1,5 +1,5 @@
 /**
- * Landing pages for the Receipt Scanner & Tax Expenses app (US and UK self-employed).
+ * Landing pages for the Receipt Scanner: Tax & Expense app (US and UK self-employed).
  * Section bodies are trusted HTML written in this file and are rendered by
  * src/components/ReceiptLandingPage.astro. Keep claims in line with the Google Play listing.
  */
@@ -31,15 +31,15 @@ export const receiptPlayUrl = (campaign: string) =>
   )}`;
 
 const disclaimer =
-  "Receipt Scanner & Tax Expenses helps you organise records. It does not give tax advice, so check your figures with an accountant or the official tax authority guidance for your country.";
+  "Receipt Scanner: Tax & Expense helps you organise records. It does not give tax advice, so check your figures with an accountant or the official tax authority guidance for your country.";
 
 export const receiptPages: ReceiptPage[] = [
   {
     slug: "receipt-scanner",
-    metaTitle: "Receipt Scanner & Tax Expenses App for Self-Employed (US & UK)",
+    metaTitle: "Receipt Scanner: Tax & Expense App for Self-Employed (US & UK)",
     description:
       "Scan receipts, log mileage and export tax-ready records. Private, offline, no account and no subscription. Free on Android for US and UK self-employed people.",
-    h1: "Receipt Scanner & Tax Expenses: simple records for the self-employed",
+    h1: "Receipt Scanner: Tax & Expense: simple records for the self-employed",
     intro:
       "Keep your receipts, expenses and mileage ready for tax time. Scan a receipt, let the app read it, and export clean records for your accountant. Private, offline, no account and no subscription.",
     published: "2026-11-19",
@@ -138,7 +138,7 @@ export const receiptPages: ReceiptPage[] = [
 <p>In both countries the exact rate changes over time, so the app applies the IRS or HMRC rates for you instead of leaving you to remember them.</p>`,
       },
       {
-        heading: "Keeping the log with Receipt Scanner & Tax Expenses",
+        heading: "Keeping the log with Receipt Scanner: Tax & Expense",
         html: `<p>The app includes a mileage log next to your receipts and expenses. You log trips yourself and get the deduction using IRS rates for the US or HMRC rates for the UK. It never tracks your location: you enter the trip, so there is no background GPS and nothing to switch on.</p>
 <p>Because it also stores your receipts, categories and reports, the mileage deduction ends up in the same export you send your accountant. Extra trips beyond the free limit are part of Premium, which is a single payment rather than a subscription.</p>
 <p><em>${disclaimer}</em></p>`,
@@ -152,7 +152,7 @@ export const receiptPages: ReceiptPage[] = [
       { q: "Is this tax advice?", a: disclaimer },
     ],
     related: [
-      { href: "/receipt-scanner/", label: "Receipt Scanner & Tax Expenses" },
+      { href: "/receipt-scanner/", label: "Receipt Scanner: Tax & Expense" },
       { href: "/self-employed-receipts-guide/", label: "Which receipts should a self-employed person keep?" },
     ],
   },
@@ -198,7 +198,7 @@ export const receiptPages: ReceiptPage[] = [
       },
       {
         heading: "An easy way to keep them",
-        html: `<p>Receipt Scanner &amp; Tax Expenses lets you scan a receipt with your phone camera or import a photo or PDF, reads the total, date and vendor on the device, and files it in a category or folder. You can sort business from personal with a swipe, search later, and export a CSV, PDF, Excel or ZIP with the receipt photos when your accountant asks. It works offline with no account, and your receipts stay on your phone.</p>
+        html: `<p>Receipt Scanner: Tax &amp; Expense lets you scan a receipt with your phone camera or import a photo or PDF, reads the total, date and vendor on the device, and files it in a category or folder. You can sort business from personal with a swipe, search later, and export a CSV, PDF, Excel or ZIP with the receipt photos when your accountant asks. It works offline with no account, and your receipts stay on your phone.</p>
 <p><em>${disclaimer}</em></p>`,
       },
     ],
@@ -209,7 +209,7 @@ export const receiptPages: ReceiptPage[] = [
       { q: "Is this tax advice?", a: disclaimer },
     ],
     related: [
-      { href: "/receipt-scanner/", label: "Receipt Scanner & Tax Expenses" },
+      { href: "/receipt-scanner/", label: "Receipt Scanner: Tax & Expense" },
       { href: "/mileage-log-app/", label: "Mileage log app (IRS and HMRC)" },
       { href: "/guides/scan-documents-with-your-phone/", label: "Guide: scanning documents with your phone" },
     ],
@@ -218,7 +218,7 @@ export const receiptPages: ReceiptPage[] = [
     slug: "expense-tracker-no-subscription",
     metaTitle: "Expense Tracker With No Subscription: One-Time Payment, Private",
     description:
-      "Looking for an expense tracker without a monthly fee? Here is what to check, what a one-time payment covers, and how Receipt Scanner & Tax Expenses works with no account.",
+      "Looking for an expense tracker without a monthly fee? Here is what to check, what a one-time payment covers, and how Receipt Scanner: Tax & Expense works with no account.",
     h1: "An expense tracker with no subscription",
     intro:
       "Many expense apps charge every month for something you only need a few times a year. Here is what to look for in a simple tracker, and how a one-time payment compares.",
@@ -241,7 +241,7 @@ export const receiptPages: ReceiptPage[] = [
 </ul>`,
       },
       {
-        heading: "How Receipt Scanner & Tax Expenses is priced",
+        heading: "How Receipt Scanner: Tax & Expense is priced",
         html: `<p>Scanning, receipts, search, folders, categories, CSV export and backup are free forever. You can try everything free for 14 days. After that, Premium is a single payment, not a subscription. It unlocks batch scan, PDF, Excel and ZIP export, extra trips and businesses, and custom file names. Your first PDF, Excel or ZIP export is free, so you can see the result before deciding.</p>
 <p>The app works offline with no account, and it does not link to your bank or email. Receipts stay on your phone, and you can back up to a folder, Google Drive or email when you choose.</p>`,
       },
@@ -260,7 +260,7 @@ export const receiptPages: ReceiptPage[] = [
       { q: "Is this tax advice?", a: disclaimer },
     ],
     related: [
-      { href: "/receipt-scanner/", label: "Receipt Scanner & Tax Expenses" },
+      { href: "/receipt-scanner/", label: "Receipt Scanner: Tax & Expense" },
       { href: "/self-employed-receipts-guide/", label: "Which receipts should a self-employed person keep?" },
     ],
   },

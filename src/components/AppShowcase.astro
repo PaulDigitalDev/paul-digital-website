@@ -1,7 +1,7 @@
 ---
 // Homepage app showcase: hero, ticker, app carousel, categories, icon wall and closing call to action.
 // The free web tool directory and the SEO text follow below it on the homepage.
-import { showcaseApps, showcaseCategories, PLAY_DEVELOPER_URL } from "../data/showcase";
+import { showcaseApps, liveApps, showcaseCategories, PLAY_DEVELOPER_URL } from "../data/showcase";
 import { availableTools } from "../data/toolRegistry";
 
 const tickerWords = [
@@ -12,6 +12,8 @@ const tickerWords = [
   "Photo tools",
   "Audio converter",
   "WiFi analyzer",
+  "Mobile hotspot",
+  "Charging test",
   "Receipt scanner",
   "Offline first",
   "No sign-up",
@@ -41,7 +43,7 @@ const wall = [...showcaseApps, ...showcaseApps];
       <a class="sc-btn sc-btn-light" href="/tools/">Use the free web tools</a>
     </div>
     <dl class="sc-stats">
-      <div><dt>Apps on Google Play</dt><dd>{showcaseApps.length}</dd></div>
+      <div><dt>Apps on Google Play</dt><dd>{liveApps.length}</dd></div>
       <div><dt>Free web tools</dt><dd>{availableTools.length}+</dd></div>
       <div><dt>Files uploaded by our web tools</dt><dd>0</dd></div>
     </dl>
@@ -71,7 +73,7 @@ const wall = [...showcaseApps, ...showcaseApps];
     <ol class="sc-cards" id="sc-cards">
       {showcaseApps.map((app, i) => (
         <li class="sc-card" style={`--tint:${app.tint}`}>
-          <a href={app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
+          <a href={app.soon ? PLAY_DEVELOPER_URL : app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
             <span class="sc-num">{String(i + 1).padStart(2, "0")}</span>
             <span class="sc-art">
               <img src={app.icon} alt="" width="112" height="112" loading="lazy" decoding="async" />
@@ -80,7 +82,7 @@ const wall = [...showcaseApps, ...showcaseApps];
               <span class="sc-cat">{app.category}</span>
               <span class="sc-name">{app.name}</span>
               <span class="sc-blurb">{app.blurb}</span>
-              <span class="sc-go">{app.external ? "Get it on Google Play" : "See the app"} <b aria-hidden="true">{app.external ? "↗" : "→"}</b></span>
+              <span class="sc-go">{app.soon ? "Coming soon to Google Play" : app.external ? "Get it on Google Play" : "See the app"} <b aria-hidden="true">{app.external ? "↗" : "→"}</b></span>
             </span>
           </a>
         </li>

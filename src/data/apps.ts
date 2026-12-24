@@ -32,7 +32,7 @@ const play = (id: string) => `https://play.google.com/store/apps/details?id=${id
 export const apps = {
   "image-to-pdf-converter": {
     slug: "image-to-pdf-converter",
-    name: "Image to PDF Converter Offline",
+    name: "Image to PDF: JPG to PDF Maker",
     description: "Convert images to PDF files offline on Android.",
     purpose: "Convert images to PDF files offline.",
     status: "Published",
@@ -41,11 +41,11 @@ export const apps = {
     platform: "Android",
     packageName: "com.pauldigital.imagetopdf",
     playUrl: play("com.pauldigital.imagetopdf"),
-    metaTitle: "Image to PDF Converter Offline for Android — Paul Digital",
+    metaTitle: "Image to PDF: JPG to PDF Maker for Android — Paul Digital",
     metaDescription:
-      "Image to PDF Converter Offline is a Paul Digital Android app that turns photos and images into PDF files on your phone, without uploading them.",
+      "Image to PDF is a Paul Digital Android app that turns photos and images into PDF files on your phone, without uploading them.",
     overview: [
-      "Image to PDF Converter Offline turns photos and images on your Android phone into PDF files. It is designed for the everyday case of having pictures of documents, receipts, notes or certificates in your gallery and needing to send them as a single, tidy PDF.",
+      "Image to PDF turns photos and images on your Android phone into PDF files. It is designed for the everyday case of having pictures of documents, receipts, notes or certificates in your gallery and needing to send them as a single, tidy PDF.",
       "The conversion happens on the phone itself, so your images are not uploaded to a server to create the PDF. That makes it suitable for private papers such as ID cards and bank letters, and means it keeps working without a data connection.",
       "If you are on a computer instead, the free JPG to PDF tool on this website does a similar job in the browser.",
     ],
@@ -63,7 +63,7 @@ export const apps = {
   },
   "word-to-pdf-converter": {
     slug: "word-to-pdf-converter",
-    name: "Word to PDF Converter",
+    name: "Word & DOCX to PDF Converter",
     description: "Convert Word documents to PDF on Android.",
     purpose: "Convert Word (.docx) documents into PDF files on an Android phone.",
     status: "Published",
@@ -72,7 +72,7 @@ export const apps = {
     platform: "Android",
     packageName: "com.pauldigital.wordtopdfconverter",
     playUrl: play("com.pauldigital.wordtopdfconverter"),
-    metaTitle: "Word to PDF Converter for Android — Paul Digital",
+    metaTitle: "Word & DOCX to PDF Converter for Android — Paul Digital",
     metaDescription:
       "Word to PDF Converter is a Paul Digital Android app for turning Word documents into PDF files on your phone, ready to share or upload.",
     overview: [
@@ -97,7 +97,7 @@ export const apps = {
   },
   "compress-image-size": {
     slug: "compress-image-size",
-    name: "Compress Image Size",
+    name: "Image Compressor in KB & MB",
     description: "Reduce photo file size in KB on Android.",
     purpose: "Reduce the file size of photos on an Android phone, for example to meet an upload limit.",
     status: "Published",
@@ -106,12 +106,12 @@ export const apps = {
     platform: "Android",
     packageName: "com.pauldigital.compressimagesize",
     playUrl: play("com.pauldigital.compressimagesize"),
-    metaTitle: "Compress Image Size App for Android — Paul Digital",
+    metaTitle: "Image Compressor in KB & MB for Android — Paul Digital",
     metaDescription:
-      "Compress Image Size is a Paul Digital Android app for making photos smaller in KB, for example to fit an online form's upload limit.",
+      "Image Compressor in KB & MB is a Paul Digital Android app for making photos smaller in KB, for example to fit an online form's upload limit.",
     overview: [
-      "Compress Image Size is an Android app for making photos smaller. Its main job is the common problem of an online form, portal or chat refusing a photo because it is too large, and needing the file to come in under a limit such as 50 KB or 200 KB.",
-      "If you are on a computer, or prefer not to install an app, the Image Compressor on this website does the same kind of job in the browser, with preset pages for common targets.",
+      "Image Compressor in KB & MB is an Android app for making photos smaller. Its main job is the common problem of an online form, portal or chat refusing a photo because it is too large, and needing the file to come in under a limit such as 50 KB or 200 KB.",
+      "If you are on a computer, or prefer not to install an app, the web version on this website does the same kind of job in the browser, with preset pages for common targets.",
     ],
     uses: [
       "Preparing exam, job and government application photos and signatures",
@@ -126,7 +126,7 @@ export const apps = {
   },
   "photo-exif-editor": {
     slug: "photo-exif-editor",
-    name: "Photo EXIF Editor : GPS, Date",
+    name: "Photo EXIF Editor: GPS, Date",
     description: "View and edit photo GPS, date and time, and metadata on Android.",
     purpose: "View and edit photo metadata such as GPS location, date and time, and other EXIF details.",
     status: "Published",
@@ -161,7 +161,7 @@ export const apps = {
   },
   "receipt-scanner": {
     slug: "receipt-scanner",
-    name: "Receipt Scanner & Tax Expenses",
+    name: "Receipt Scanner: Tax & Expense",
     description: "Scan receipts offline and track expenses for tax on Android.",
     purpose: "Scan receipts and keep expense records for tax, on your phone.",
     status: "Published",
@@ -170,11 +170,11 @@ export const apps = {
     platform: "Android",
     packageName: "com.pauldigital.receiptscanner",
     playUrl: play("com.pauldigital.receiptscanner"),
-    metaTitle: "Receipt Scanner & Tax Expenses for Android — Paul Digital",
+    metaTitle: "Receipt Scanner: Tax & Expense for Android — Paul Digital",
     metaDescription:
-      "Receipt Scanner & Tax Expenses is a Paul Digital Android app for scanning receipts offline and tracking expenses for tax, private and with no account.",
+      "Receipt Scanner: Tax & Expense is a Paul Digital Android app for scanning receipts offline and tracking expenses for tax, private and with no account.",
     overview: [
-      "Receipt Scanner & Tax Expenses is an Android app for people who keep their own expense records, such as the self-employed. You photograph a receipt, and the app keeps it with the amount, date and category so the records are ready at tax time.",
+      "Receipt Scanner: Tax & Expense is an Android app for people who keep their own expense records, such as the self-employed. You photograph a receipt, and the app keeps it with the amount, date and category so the records are ready at tax time.",
       "It works offline and needs no account. Your receipts and records are kept on your device. See the privacy policy for details of what the app processes.",
     ],
     uses: [
@@ -192,7 +192,7 @@ export const apps = {
   },
   "wifi-analyzer-scanner": {
     slug: "wifi-analyzer-scanner",
-    name: "WiFi Analyzer & Scanner",
+    name: "WiFi Analyzer: Network Tools",
     description: "Check WiFi signal strength, speed, channels and devices on Android.",
     purpose: "Check the strength, speed and channels of Wi-Fi networks and see devices on your network.",
     status: "Published",
@@ -201,11 +201,11 @@ export const apps = {
     platform: "Android",
     packageName: "com.pauldigital.wifianalyzer",
     playUrl: play("com.pauldigital.wifianalyzer"),
-    metaTitle: "WiFi Analyzer & Scanner for Android — Paul Digital",
+    metaTitle: "WiFi Analyzer: Network Tools for Android — Paul Digital",
     metaDescription:
-      "WiFi Analyzer & Scanner is a Paul Digital Android app to check Wi-Fi signal strength, speed, channels and the devices on your network.",
+      "WiFi Analyzer is a Paul Digital Android app to check Wi-Fi signal strength, speed, channels and the devices on your network.",
     overview: [
-      "WiFi Analyzer & Scanner shows what is happening on your Wi-Fi from your Android phone: how strong the signal is, how fast the connection is, which channels nearby networks use, and which devices are connected.",
+      "WiFi Analyzer shows what is happening on your Wi-Fi from your Android phone: how strong the signal is, how fast the connection is, which channels nearby networks use, and which devices are connected.",
       "It helps you find a weak spot in a room, see whether a crowded channel is slowing you down, and check who is on your network.",
     ],
     uses: [
@@ -217,7 +217,7 @@ export const apps = {
   },
   "wav-to-mp3-converter": {
     slug: "wav-to-mp3-converter",
-    name: "WAV to MP3 Converter",
+    name: "WAV to MP3 Converter Offline",
     description: "Convert WAV audio files to MP3 on Android.",
     purpose: "Convert WAV audio files to MP3 format.",
     status: "Published",
@@ -245,6 +245,106 @@ export const apps = {
       ],
     },
     related: [{ href: "/guides/how-browser-based-file-tools-work/", label: "Guide: how on-device file tools protect your privacy" }],
+  },
+  "charging-test": {
+    slug: "charging-test",
+    name: "Charging Test: Charger & Cable",
+    description: "Test chargers and cables with live current, voltage and temperature.",
+    purpose: "Compare chargers and cables using the battery readings your phone provides.",
+    status: "Published",
+    code: "CHG",
+    icon: "/apps/charging-test-icon.png",
+    platform: "Android",
+    packageName: "com.pauldigital.chargingtest",
+    playUrl: play("com.pauldigital.chargingtest"),
+    metaTitle: "Charging Test: Charger & Cable for Android — Paul Digital",
+    metaDescription:
+      "Charging Test is a Paul Digital Android app that compares chargers and cables using your phone's battery current, voltage and temperature.",
+    overview: [
+      "Charging Test shows what your phone reports while it charges: battery level, current, voltage, estimated power and temperature. Run a test with one charger or cable, save it, then try another and compare the results.",
+      "The readings come from your phone's own battery hardware, so they show what reaches the battery, not the charger's full output. Some phones do not report every value.",
+    ],
+    uses: [
+      "Finding out which of your cables charges slowest",
+      "Checking whether a new charger is faster than the old one",
+      "Watching battery temperature while charging",
+    ],
+    related: [{ href: "/tools/", label: "All web tools" }],
+  },
+  "full-battery-charge-alarm": {
+    slug: "full-battery-charge-alarm",
+    name: "Full Battery Charge Alarm",
+    description: "Get an alarm when your battery is full, so you can unplug in time.",
+    purpose: "Sound an alarm when the phone's battery is charged.",
+    status: "Published",
+    code: "BAT",
+    icon: "/apps/full-battery-alarm-icon.png",
+    platform: "Android",
+    packageName: "com.pauldigital.fullbatteryalarm",
+    playUrl: play("com.pauldigital.fullbatteryalarm"),
+    metaTitle: "Full Battery Charge Alarm for Android — Paul Digital",
+    metaDescription:
+      "Full Battery Charge Alarm is a Paul Digital Android app that alerts you when your phone is charged, so you know when to unplug it.",
+    overview: [
+      "Full Battery Charge Alarm watches your battery while the phone charges and alerts you when it is full, so you do not have to keep checking the screen.",
+      "It reads only the battery information Android provides, and it needs no account.",
+    ],
+    uses: [
+      "Unplugging your phone when it is done charging",
+      "Freeing a shared charger for the next person",
+      "Charging overnight or away from your desk",
+    ],
+    related: [{ href: "/tools/", label: "All web tools" }],
+  },
+  "sharenet-wifi-hotspot": {
+    slug: "sharenet-wifi-hotspot",
+    name: "ShareNet: Mobile WiFi Hotspot",
+    description: "Share your phone's internet with other devices over Wi-Fi.",
+    purpose: "Create a Wi-Fi network on your phone and share its internet connection.",
+    status: "Published",
+    code: "NET",
+    icon: "/apps/sharenet-icon.png",
+    platform: "Android",
+    packageName: "com.pauldigital.sharenet.wifi.hotspot",
+    playUrl: play("com.pauldigital.sharenet.wifi.hotspot"),
+    metaTitle: "ShareNet: Mobile WiFi Hotspot for Android — Paul Digital",
+    metaDescription:
+      "ShareNet is a Paul Digital Android app that shares your phone's internet with other devices over Wi-Fi and shows how much data each one uses.",
+    overview: [
+      "ShareNet creates a Wi-Fi Direct network on your phone so that laptops, tablets, TVs and other phones can use its internet connection. It shows the connected devices, the data each one uses and the live speed.",
+      "Connected devices need a short one-time proxy setting, and the app has step-by-step help for it. Your phone must support Wi-Fi Direct, and your mobile plan may have its own rules about sharing.",
+    ],
+    uses: [
+      "Getting a laptop online while travelling",
+      "Sharing a connection with family or friends",
+      "Seeing how much data each connected device uses",
+    ],
+    related: [{ href: "/tools/", label: "All web tools" }],
+  },
+  "phone-check-test": {
+    slug: "phone-check-test",
+    name: "Phone Check & Test: Used Phone",
+    description: "Test a used phone's screen, cameras, sensors and more before you buy.",
+    purpose: "Run guided hardware tests on a phone and save a report.",
+    status: "Published",
+    code: "CHK",
+    icon: "/apps/phone-check-icon.png",
+    platform: "Android",
+    packageName: "com.pauldigital.usedphonechecker",
+    playUrl: play("com.pauldigital.usedphonechecker"),
+    metaTitle: "Phone Check & Test: Used Phone Checker — Paul Digital",
+    metaDescription:
+      "Phone Check & Test is a Paul Digital Android app with guided hardware tests for used phones, a score and a report you can share.",
+    overview: [
+      "Phone Check & Test guides you through testing a phone's hardware, such as the screen, cameras, microphone, sensors and connections, then gives a score and a report you can share.",
+      "It works offline. Results stay on the phone unless you choose to share the report.",
+    ],
+    uses: [
+      "Checking a second-hand phone before you pay for it",
+      "Showing a buyer that the phone you are selling works",
+      "Finding a faulty part after a drop or repair",
+    ],
+    related: [{ href: "/tools/", label: "All web tools" }],
   },
 } satisfies Record<string, App>;
 

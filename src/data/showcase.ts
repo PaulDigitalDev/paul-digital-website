@@ -1,4 +1,5 @@
-// Apps shown in the homepage showcase (AppShowcase.astro). Only apps that are on Google Play.
+// Apps shown in the homepage showcase (AppShowcase.astro).
+// `soon: true` = submitted but not public on Google Play yet. Remove the flag when the Play page opens.
 // Apps with a page on this site link to it; the others link to their Google Play listing.
 import { apps } from "./apps";
 
@@ -15,6 +16,8 @@ export interface ShowcaseApp {
   external: boolean;
   /** Card background colour behind the icon. */
   tint: string;
+  /** Not public on Google Play yet: shown as "Coming soon" without a link to a missing page. */
+  soon?: boolean;
 }
 
 const site = (slug: keyof typeof apps, category: string, blurb: string, tint: string): ShowcaseApp => {
@@ -24,6 +27,16 @@ const site = (slug: keyof typeof apps, category: string, blurb: string, tint: st
 
 export const showcaseApps: ShowcaseApp[] = [
   {
+    name: "Glass Widgets: Liquid & Dark",
+    category: "Widgets",
+    blurb: "Liquid, dark and tinted glass widgets for clocks, weather, battery and more.",
+    icon: "/apps/glass-widgets-icon.png",
+    href: play("com.pauldigital.glass.widgets"),
+    external: true,
+    tint: "#2b5ce6",
+    soon: true,
+  },
+  {
     name: "Anime Depth Clock Wallpapers",
     category: "Wallpapers",
     blurb: "Original anime live wallpapers with the clock behind the character, 3D tilt and sakura petals.",
@@ -31,6 +44,7 @@ export const showcaseApps: ShowcaseApp[] = [
     href: play("com.pauldigital.anime.depth.clock.wallpapers"),
     external: true,
     tint: "#5a1e6e",
+    soon: true,
   },
   {
     name: "Depthly: Live Clock Wallpapers",
@@ -40,6 +54,7 @@ export const showcaseApps: ShowcaseApp[] = [
     href: play("com.pauldigital.live.clock.wallpapers"),
     external: true,
     tint: "#7a3a8c",
+    soon: true,
   },
   {
     name: "Tonal Widgets: Material You",
@@ -49,6 +64,7 @@ export const showcaseApps: ShowcaseApp[] = [
     href: play("com.pauldigital.widgets.material.you"),
     external: true,
     tint: "#3b3470",
+    soon: true,
   },
   {
     name: "Anything Widgets: Dot Widgets",
@@ -58,6 +74,7 @@ export const showcaseApps: ShowcaseApp[] = [
     href: play("com.pauldigital.nothing.widgets"),
     external: true,
     tint: "#2a2a2e",
+    soon: true,
   },
   {
     name: "Widgets: Aesthetic & Minimal",
@@ -67,6 +84,7 @@ export const showcaseApps: ShowcaseApp[] = [
     href: play("com.pauldigital.aesthetic.minimal.widget.theme"),
     external: true,
     tint: "#4b34c4",
+    soon: true,
   },
   {
     name: "Lumio Launcher: Home Screen",
@@ -76,6 +94,7 @@ export const showcaseApps: ShowcaseApp[] = [
     href: play("com.pauldigital.launcher.lumio"),
     external: true,
     tint: "#6a4cf0",
+    soon: true,
   },
   site("image-to-pdf-converter", "PDF", "Turn photos and images into PDF files, offline.", "#d84a3a"),
   site("word-to-pdf-converter", "PDF", "Convert Word documents to PDF on your phone.", "#2f5fd0"),
@@ -84,13 +103,20 @@ export const showcaseApps: ShowcaseApp[] = [
   site("photo-exif-editor", "Photos", "View and edit photo GPS location, date and metadata.", "#3a7bd5"),
   site("wav-to-mp3-converter", "Audio", "Convert WAV recordings to small MP3 files.", "#8a3fd1"),
   site("wifi-analyzer-scanner", "Network", "Check WiFi signal, channels and nearby networks.", "#0f8fa8"),
+  site("sharenet-wifi-hotspot", "Network", "Share your phone's internet with other devices over WiFi.", "#0b5fc0"),
+  site("phone-check-test", "Device", "Guided hardware tests for a used phone, with a report to share.", "#14408f"),
+  site("charging-test", "Battery", "Compare chargers and cables with live battery readings.", "#c2560c"),
+  site("full-battery-charge-alarm", "Battery", "An alarm when your battery is full, so you unplug in time.", "#13804a"),
 ];
+
+/** Apps with a public Google Play page. */
+export const liveApps = showcaseApps.filter((app) => !app.soon);
 
 export const showcaseCategories = [
   {
     name: "Personalisation",
     desc: "Live clock wallpapers, home screen widgets and a launcher.",
-    count: "5 apps",
+    count: "7 apps",
     href: "#apps-collection",
     external: false,
   },
@@ -105,6 +131,13 @@ export const showcaseCategories = [
     name: "Photos & audio",
     desc: "Compress photos, edit EXIF data and convert audio.",
     count: "3 apps",
+    href: "/apps/",
+    external: false,
+  },
+  {
+    name: "Battery, network & device",
+    desc: "WiFi analyzer, hotspot, charging tests and phone checks.",
+    count: "5 apps",
     href: "/apps/",
     external: false,
   },
