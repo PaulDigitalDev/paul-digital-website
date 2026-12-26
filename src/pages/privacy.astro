@@ -166,11 +166,16 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
       },
       {
         id: "photo-exif-editor",
-        name: "Photo EXIF Editor: GPS, Date",
+        name: "GPS Photo Stamp & EXIF Editor (formerly Photo EXIF Editor)",
         text: [
-          "Photos you choose are edited as copies on your device and are not uploaded. The app asks for access to photo location only to show and edit the GPS data saved in your photos. It does not read your device location.",
+          "Photos and videos you choose are edited on your device and are never uploaded. By default the app saves a copy. It changes an original only if you choose that and Android gives permission. The JSON files of a Google Photos or Snapchat export are also read only on your device.",
+          "Location: access to photo location is used to show and edit the GPS data saved in your photos. Your phone’s own precise location is optional and is read only while the stamp camera is open, to put it on the photo you take. It is never read in the background and no history is kept.",
+          "Camera: used only in the stamp camera, to take the photos you choose to take. The app does not record sound.",
+          "Maps and addresses: for photos, these are off until you turn them on. When you use a map, search for a place or choose one, or add a map or address to a stamp, the map comes from OpenFreeMap, which receives your IP address and the map area. The coordinates or the text you search for go to Android’s address service, usually provided by Google. Neither receives your photo. You can turn off maps for photos in Settings.",
+          "Stamps: a stamp can show the date, place, address, coordinates, a map, your note and your logo, and anyone who sees the photo can read it. So that you can change a stamp later, the app keeps the small part of the picture under it on your device, for up to 300 recent photos. You can delete these parts in Settings.",
+          "Your photos and their location are not given to the ads service.",
         ],
-        ads: BANNER_ADS,
+        ads: ALL_ADS,
         purchases: PREMIUM,
       },
       {
@@ -278,7 +283,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
         <h2 id="app-ads">Ads in apps</h2>
         <p>
           Apps marked with ads below use Google AdMob. To show and measure ads, Google and its partners may collect your IP
-          address, advertising ID, device and app information, and ad interactions. Where the law requires it, such as in the
+          address, advertising ID, device and app information, app and ad interactions, and diagnostic information such as crash logs. Where the law requires it, such as in the
           European Economic Area and the UK, you are asked for consent first, and you can change your choice in the app’s
           settings. Learn more:
           <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses data in advertising</a>
@@ -300,8 +305,8 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
         <h2>Sharing, storage and deletion</h2>
         <p>
           We do not receive the data stored by our apps, so we do not share it. Data goes to another company only in the cases
-          named on this page: Google (ads, purchases and Play services), Open-Meteo (weather) and Cloudflare (speed test and
-          website). They handle it under their own policies.
+          named on this page: Google (ads, purchases and Play services), Open-Meteo (weather), OpenFreeMap (maps) and Cloudflare
+          (speed test and website). They handle it under their own policies.
         </p>
         <p>
           App data is kept in the app’s private storage until you delete it in the app, clear the app’s data or uninstall it.
@@ -367,6 +372,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
         <p>
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a> ·
           <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo</a> ·
+          <a href="https://openfreemap.org/privacy/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> ·
           <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>
         </p>
 
