@@ -14,6 +14,8 @@ interface AppPrivacy {
 
 const NO_ADS = "None";
 const BANNER_ADS = "Banner and full-screen ads (Google AdMob)";
+const NATIVE_ADS = "Native and full-screen ads (Google AdMob)";
+const ALL_ADS = "Banner, native and full-screen ads (Google AdMob)";
 const PAID = "Paid once on Google Play. No in-app purchases";
 const REMOVE_ADS = "Optional one-time purchase that removes ads";
 const PREMIUM = "Optional one-time Premium";
@@ -187,10 +189,11 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
         id: "wifi-analyzer",
         name: "WiFi Analyzer: Network Tools",
         text: [
-          "Android requires the Location permission to list nearby Wi-Fi networks. The app uses it only for that and does not send your location to us. Network and device scan results stay on your device.",
-          "The speed test exchanges random test data with Cloudflare (speed.cloudflare.com), which receives your IP address. Tools such as ping contact only the address you enter.",
+          "Android requires the Location permission to list nearby Wi-Fi networks. The app uses it only for that and does not send your location to us. Scan results, the names you give to devices and rooms, and speed test results stay on your device.",
+          "The speed test exchanges random test data with Cloudflare (speed.cloudflare.com), which receives your IP address. The slow Wi-Fi check includes this test. Premium users can also turn on scheduled speed tests, which are off by default.",
+          "Alerts for new devices are optional. When you turn them on, the app checks your own Wi-Fi network in the background and shows a notification when a new device appears. Ping, traceroute and port checks contact the address you enter. DNS lookup and whois send the name you type to your DNS provider or to public whois servers.",
         ],
-        ads: BANNER_ADS,
+        ads: ALL_ADS,
         purchases: PREMIUM,
       },
       {
@@ -200,7 +203,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
           "Traffic from connected devices passes through your phone to the internet. ShareNet counts data per device but never logs or stores the websites, addresses or content they visit. Settings and session history stay on your device.",
           "Nearby devices (Android 13 and newer) or Location (older versions) is used only to create the Wi-Fi network, not to read your location.",
         ],
-        ads: "Banner, native and full-screen ads (Google AdMob)",
+        ads: ALL_ADS,
         purchases: REMOVE_ADS,
       },
       {
@@ -216,10 +219,12 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
         id: "charging-test",
         name: "Charging Test: Charger & Cable",
         text: [
-          "The app reads the battery information your device provides. Saved tests stay on your device, and you can delete them in History or Settings. Power figures are estimates.",
+          "The app reads the battery information your device provides. Saved tests and recorded charges stay on your device and are never sent to us. You can delete them in the app. Power figures are estimates.",
+          "Recording charges is optional. If you turn on “Record my charges”, the app reads your battery’s level, status, current, voltage and temperature in the background, and notes whether the screen was on, from when you connect a charger until you remove it. It continues after your device restarts while this setting is on. You can turn it off in Settings or in the notification.",
+          "The app shows a notification while it records. Premium users can also turn on charging alerts.",
         ],
-        ads: BANNER_ADS,
-        purchases: REMOVE_ADS,
+        ads: NATIVE_ADS,
+        purchases: "Optional one-time purchase that removes ads and adds alerts and widgets",
       },
       {
         id: "full-battery-alarm",
@@ -245,7 +250,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
       <div class="container">
         <span class="eyebrow">Legal information</span>
         <h1>Paul Digital Privacy Policy</h1>
-        <p>Effective Date: <time datetime="2026-12-24">December 24, 2026</time></p>
+        <p>Effective Date: <time datetime="2026-12-26">December 26, 2026</time></p>
       </div>
     </header>
 
