@@ -39,7 +39,7 @@ export const receiptPages: ReceiptPage[] = [
     metaTitle: "Receipt Scanner: Tax Organizer App for Self-Employed (US & UK)",
     description:
       "Scan receipts, log mileage and export tax-ready records. Private, offline, no account and no subscription. For self-employed people in the US and UK, on Android.",
-    h1: "Receipt Scanner: Tax Organizer: simple records for the self-employed",
+    h1: "Receipt Scanner: Tax Organizer for the self-employed",
     intro:
       "Keep your receipts, expenses and mileage ready for tax time. Scan a receipt, let the app read it, and export clean records for your accountant. Private, offline, no account and no subscription.",
     published: "2026-11-19",
