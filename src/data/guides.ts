@@ -484,7 +484,7 @@ const baseGuides: Guide[] = [
         html: `<ol>
 <li><strong>Stop recording it in future:</strong> in your camera app settings, turn off location tags (on iPhone: Settings → Privacy &amp; Security → Location Services → Camera; on Android the option is usually inside the camera app's settings).</li>
 <li><strong>Remove it from existing photos before sharing:</strong> iPhone's share sheet has an "Options" switch to exclude location; Android galleries often have a similar "remove location" toggle. The <a href="/image-metadata/">image metadata tool</a> can save a clean copy in the browser.</li>
-<li><strong>Edit rather than remove:</strong> if you need to keep dates but fix a wrong time or location, an editor such as the <a href="/apps/photo-exif-editor/">Photo EXIF Editor</a> Android app lets you change GPS and date fields.</li>
+<li><strong>Edit rather than remove:</strong> if you need to keep dates but fix a wrong time or location, an editor such as the <a href="/apps/photo-exif-editor/">GPS Photo Stamp &amp; EXIF Editor</a> Android app lets you change GPS and date fields.</li>
 </ol>
 <p>Removing metadata does not change how the picture looks. It can, however, remove the orientation tag, so check the cleaned copy is the right way up.</p>`,
       },
@@ -509,7 +509,7 @@ const baseGuides: Guide[] = [
     ],
     tools: [
       { href: "/image-metadata/", label: "Image metadata viewer and remover" },
-      { href: "/apps/photo-exif-editor/", label: "Photo EXIF Editor (Android app)" },
+      { href: "/apps/photo-exif-editor/", label: "GPS Photo Stamp & EXIF Editor (Android app)" },
       { href: "/crop-rotate-flip-image/", label: "Crop an image" },
     ],
   },

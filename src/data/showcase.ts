@@ -26,6 +26,8 @@ const site = (slug: keyof typeof apps, category: string, blurb: string, tint: st
 };
 
 export const showcaseApps: ShowcaseApp[] = [
+  site("aesthetic-minimal-widgets", "Widgets", "1,444 widget styles for clocks, weather, photos, notes and more.", "#4b34c4"),
+  site("dot-matrix-widgets", "Widgets", "Dot matrix clocks, weather, battery and more for a clean home screen.", "#2a2a2e"),
   {
     name: "Glass Widgets: Liquid & Dark",
     category: "Widgets",
@@ -67,26 +69,6 @@ export const showcaseApps: ShowcaseApp[] = [
     soon: true,
   },
   {
-    name: "Anything Widgets: Dot Widgets",
-    category: "Widgets",
-    blurb: "Dot-matrix clocks, weather, battery and more for a clean home screen.",
-    icon: "/apps/anything-widgets-icon.png",
-    href: play("com.pauldigital.nothing.widgets"),
-    external: true,
-    tint: "#2a2a2e",
-    soon: true,
-  },
-  {
-    name: "Widgets: Aesthetic & Minimal",
-    category: "Widgets",
-    blurb: "Hundreds of aesthetic widget styles for clocks, photos, notes and more.",
-    icon: "/apps/aesthetic-widgets-icon.png",
-    href: play("com.pauldigital.aesthetic.minimal.widget.theme"),
-    external: true,
-    tint: "#4b34c4",
-    soon: true,
-  },
-  {
     name: "Lumio Launcher: Home Screen",
     category: "Launcher",
     blurb: "A fast, clean home screen that works with any icon pack. Free, no ads.",
@@ -100,13 +82,13 @@ export const showcaseApps: ShowcaseApp[] = [
   site("word-to-pdf-converter", "PDF", "Convert Word documents to PDF on your phone.", "#2f5fd0"),
   site("receipt-scanner", "Finance", "Scan receipts and keep expense records ready for tax time.", "#2a63e8"),
   site("compress-image-size", "Photos", "Shrink photos to an exact KB size for forms and uploads.", "#e0782b"),
-  site("photo-exif-editor", "Photos", "View and edit photo GPS location, date and metadata.", "#3a7bd5"),
+  site("photo-exif-editor", "Photos", "Stamp photos with map and date, or edit their location and EXIF data.", "#3a7bd5"),
   site("wav-to-mp3-converter", "Audio", "Convert WAV recordings to small MP3 files.", "#8a3fd1"),
-  site("wifi-analyzer-scanner", "Network", "Check WiFi signal, channels and nearby networks.", "#1d3f9c"),
-  site("sharenet-wifi-hotspot", "Network", "Share your phone's internet with other devices over WiFi.", "#0b5fc0"),
+  site("wifi-analyzer-scanner", "Network", "Find out why WiFi is slow, pick the best channel and test your speed.", "#1d3f9c"),
+  site("sharenet-wifi-hotspot", "Network", "Share your phone's WiFi or mobile data with other devices.", "#0b5fc0"),
   site("phone-check-test", "Device", "Guided hardware tests for a used phone, with a report to share.", "#14408f"),
-  site("charging-test", "Battery", "Compare chargers and cables with live battery readings.", "#c2560c"),
-  site("full-battery-charge-alarm", "Battery", "An alarm when your battery is full, so you unplug in time.", "#13804a"),
+  site("charging-test", "Battery", "Measure charging speed in watts and compare chargers and cables.", "#c2560c"),
+  site("full-battery-charge-alarm", "Battery", "An alarm at the level you choose, plus low battery, heat and theft alerts.", "#13804a"),
 ];
 
 /** Apps with a public Google Play page. */
@@ -129,7 +111,7 @@ export const showcaseCategories = [
   },
   {
     name: "Photos & audio",
-    desc: "Compress photos, edit EXIF data and convert audio.",
+    desc: "Compress photos, stamp or edit photo data and convert audio.",
     count: "3 apps",
     href: "/apps/",
     external: false,

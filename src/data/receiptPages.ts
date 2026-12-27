@@ -1,5 +1,5 @@
 /**
- * Landing pages for the Receipt Scanner: Tax & Expense app (US and UK self-employed).
+ * Landing pages for the Receipt Scanner: Tax Organizer app (US and UK self-employed).
  * Section bodies are trusted HTML written in this file and are rendered by
  * src/components/ReceiptLandingPage.astro. Keep claims in line with the Google Play listing.
  */
@@ -31,15 +31,15 @@ export const receiptPlayUrl = (campaign: string) =>
   )}`;
 
 const disclaimer =
-  "Receipt Scanner: Tax & Expense helps you organise records. It does not give tax advice, so check your figures with an accountant or the official tax authority guidance for your country.";
+  "Receipt Scanner: Tax Organizer helps you organise records. It does not give tax advice, so check your figures with an accountant or the official tax authority guidance for your country.";
 
 export const receiptPages: ReceiptPage[] = [
   {
     slug: "receipt-scanner",
-    metaTitle: "Receipt Scanner: Tax & Expense App for Self-Employed (US & UK)",
+    metaTitle: "Receipt Scanner: Tax Organizer App for Self-Employed (US & UK)",
     description:
-      "Scan receipts, log mileage and export tax-ready records. Private, offline, no account and no subscription. Free on Android for US and UK self-employed people.",
-    h1: "Receipt Scanner: Tax & Expense: simple records for the self-employed",
+      "Scan receipts, log mileage and export tax-ready records. Private, offline, no account and no subscription. For self-employed people in the US and UK, on Android.",
+    h1: "Receipt Scanner: Tax Organizer: simple records for the self-employed",
     intro:
       "Keep your receipts, expenses and mileage ready for tax time. Scan a receipt, let the app read it, and export clean records for your accountant. Private, offline, no account and no subscription.",
     published: "2026-11-19",
@@ -52,7 +52,7 @@ export const receiptPages: ReceiptPage[] = [
 <li><strong>Organise</strong> with categories, folders and search. Swipe cards to sort business from personal quickly.</li>
 <li><strong>Track income</strong> as well as expenses, with budgets and monthly summaries and a duplicate finder.</li>
 <li><strong>Mileage log</strong> using IRS rates (US) or HMRC rates (UK). You enter trips yourself; the app never tracks your location.</li>
-<li><strong>Export</strong> to CSV for free, or to a PDF summary, a PDF report with receipt photos, Excel or a ZIP.</li>
+<li><strong>Export</strong> to CSV, Excel, a PDF summary, a PDF report with receipt photos or a ZIP, always free.</li>
 </ul>`,
       },
       {
@@ -77,7 +77,7 @@ export const receiptPages: ReceiptPage[] = [
       },
       {
         heading: "Pricing: one payment, not a subscription",
-        html: `<p>Scanning, receipts, search, folders, categories, CSV export and backup are free forever. You can try everything free for 14 days. After that, Premium is a single payment, not a subscription. It unlocks batch scan, PDF, Excel and ZIP export, extra trips and businesses, and custom file names. Your first PDF, Excel or ZIP export is free.</p>
+        html: `<p>Everything is free for 7 days, starting at your first scan. After that, Premium is a single payment, not a subscription. It covers scanning, photo and PDF import, batch scan, and adding trips and businesses. Everything you saved stays yours: you can open, search, sort, edit, back up and export it in any format for free, and adding receipts by hand is always free.</p>
 <p>For a longer look at what that means for a small business, read <a href="/expense-tracker-no-subscription/">expense tracker with no subscription</a>.</p>`,
       },
       {
@@ -92,7 +92,7 @@ export const receiptPages: ReceiptPage[] = [
     faqs: [
       { q: "Do I need to create an account?", a: "No. Everything works without signing up." },
       { q: "Does it work offline?", a: "Yes. Text recognition runs on your device, so scanning does not need a data connection." },
-      { q: "Is it a monthly subscription?", a: "No. Premium is a one-time payment. The core features stay free." },
+      { q: "Is it a monthly subscription?", a: "No. Everything is free for 7 days from your first scan. After that, scanning needs a single one-time payment. Your saved records and exports stay free." },
       { q: "Does it track my location for mileage?", a: "No. You enter trips yourself. The app never tracks your location." },
       { q: "How accurate is the text recognition?", a: "It is good but not perfect. Check the amount and date before you export." },
       { q: "Does the app give tax advice?", a: disclaimer },
@@ -138,9 +138,9 @@ export const receiptPages: ReceiptPage[] = [
 <p>In both countries the exact rate changes over time, so the app applies the IRS or HMRC rates for you instead of leaving you to remember them.</p>`,
       },
       {
-        heading: "Keeping the log with Receipt Scanner: Tax & Expense",
+        heading: "Keeping the log with Receipt Scanner: Tax Organizer",
         html: `<p>The app includes a mileage log next to your receipts and expenses. You log trips yourself and get the deduction using IRS rates for the US or HMRC rates for the UK. It never tracks your location: you enter the trip, so there is no background GPS and nothing to switch on.</p>
-<p>Because it also stores your receipts, categories and reports, the mileage deduction ends up in the same export you send your accountant. Extra trips beyond the free limit are part of Premium, which is a single payment rather than a subscription.</p>
+<p>Because it also stores your receipts, categories and reports, the mileage deduction ends up in the same export you send your accountant. Adding trips is free for the 7-day trial and then part of Premium, which is a single payment rather than a subscription. Trips you saved stay free to view, edit and export.</p>
 <p><em>${disclaimer}</em></p>`,
       },
     ],
@@ -148,11 +148,11 @@ export const receiptPages: ReceiptPage[] = [
       { q: "Does the app track my location to log mileage?", a: "No. You enter each trip yourself, and the app never tracks your location." },
       { q: "Does it support both IRS and HMRC mileage rates?", a: "Yes. It uses IRS rates for the US and HMRC rates for the UK." },
       { q: "Can I keep a US calendar year or a UK tax year?", a: "Yes. You can report by US calendar year or by the UK tax year, which starts on 6 April." },
-      { q: "Is the mileage log free?", a: "Logging trips is included, and extra trips beyond the free limit are part of the one-time Premium payment." },
+      { q: "Is the mileage log free?", a: "It is free for the 7-day trial, which starts at your first scan. After that, adding new trips needs the one-time Premium payment, and saved trips stay free to view and export." },
       { q: "Is this tax advice?", a: disclaimer },
     ],
     related: [
-      { href: "/receipt-scanner/", label: "Receipt Scanner: Tax & Expense" },
+      { href: "/receipt-scanner/", label: "Receipt Scanner: Tax Organizer" },
       { href: "/self-employed-receipts-guide/", label: "Which receipts should a self-employed person keep?" },
     ],
   },
@@ -198,7 +198,7 @@ export const receiptPages: ReceiptPage[] = [
       },
       {
         heading: "An easy way to keep them",
-        html: `<p>Receipt Scanner: Tax &amp; Expense lets you scan a receipt with your phone camera or import a photo or PDF, reads the total, date and vendor on the device, and files it in a category or folder. You can sort business from personal with a swipe, search later, and export a CSV, PDF, Excel or ZIP with the receipt photos when your accountant asks. It works offline with no account, and your receipts stay on your phone.</p>
+        html: `<p>Receipt Scanner: Tax Organizer lets you scan a receipt with your phone camera or import a photo or PDF, reads the total, date and vendor on the device, and files it in a category or folder. You can sort business from personal with a swipe, search later, and export a CSV, PDF, Excel or ZIP with the receipt photos when your accountant asks. It works offline with no account, and your receipts stay on your phone.</p>
 <p><em>${disclaimer}</em></p>`,
       },
     ],
@@ -209,7 +209,7 @@ export const receiptPages: ReceiptPage[] = [
       { q: "Is this tax advice?", a: disclaimer },
     ],
     related: [
-      { href: "/receipt-scanner/", label: "Receipt Scanner: Tax & Expense" },
+      { href: "/receipt-scanner/", label: "Receipt Scanner: Tax Organizer" },
       { href: "/mileage-log-app/", label: "Mileage log app (IRS and HMRC)" },
       { href: "/guides/scan-documents-with-your-phone/", label: "Guide: scanning documents with your phone" },
     ],
@@ -218,7 +218,7 @@ export const receiptPages: ReceiptPage[] = [
     slug: "expense-tracker-no-subscription",
     metaTitle: "Expense Tracker With No Subscription: One-Time Payment, Private",
     description:
-      "Looking for an expense tracker without a monthly fee? Here is what to check, what a one-time payment covers, and how Receipt Scanner: Tax & Expense works with no account.",
+      "Looking for an expense tracker without a monthly fee? Here is what to check, what a one-time payment covers, and how Receipt Scanner: Tax Organizer works with no account.",
     h1: "An expense tracker with no subscription",
     intro:
       "Many expense apps charge every month for something you only need a few times a year. Here is what to look for in a simple tracker, and how a one-time payment compares.",
@@ -241,8 +241,8 @@ export const receiptPages: ReceiptPage[] = [
 </ul>`,
       },
       {
-        heading: "How Receipt Scanner: Tax & Expense is priced",
-        html: `<p>Scanning, receipts, search, folders, categories, CSV export and backup are free forever. You can try everything free for 14 days. After that, Premium is a single payment, not a subscription. It unlocks batch scan, PDF, Excel and ZIP export, extra trips and businesses, and custom file names. Your first PDF, Excel or ZIP export is free, so you can see the result before deciding.</p>
+        heading: "How Receipt Scanner: Tax Organizer is priced",
+        html: `<p>Everything is free for 7 days, starting at your first scan. After that, Premium is a single payment, not a subscription. It covers scanning, photo and PDF import, batch scan, and adding trips and businesses. Everything you saved stays yours: you can open, search, sort, edit, back up and export it in any format for free, and adding receipts by hand is always free.</p>
 <p>The app works offline with no account, and it does not link to your bank or email. Receipts stay on your phone, and you can back up to a folder, Google Drive or email when you choose.</p>`,
       },
       {
@@ -253,14 +253,14 @@ export const receiptPages: ReceiptPage[] = [
       },
     ],
     faqs: [
-      { q: "Is there really no monthly fee?", a: "Correct. Premium is a single payment, not a subscription, and the core features are free." },
-      { q: "What do I get for free?", a: "Scanning, receipts, search, folders, categories, CSV export and backup are free forever." },
-      { q: "Can I try Premium first?", a: "Yes. You can try everything free for 14 days, and your first PDF, Excel or ZIP export is free." },
+      { q: "Is there really no monthly fee?", a: "Correct. Premium is a single payment, not a subscription." },
+      { q: "What do I get for free?", a: "Everything for the first 7 days, starting at your first scan. After that, adding receipts by hand and opening, searching, editing, backing up and exporting your saved records stay free. New scans need Premium." },
+      { q: "Can I try Premium first?", a: "Yes. Everything is free for 7 days, starting at your first scan. The trial never charges you." },
       { q: "Does it link to my bank account?", a: "No. There is no account, no cloud, and no bank or email linking." },
       { q: "Is this tax advice?", a: disclaimer },
     ],
     related: [
-      { href: "/receipt-scanner/", label: "Receipt Scanner: Tax & Expense" },
+      { href: "/receipt-scanner/", label: "Receipt Scanner: Tax Organizer" },
       { href: "/self-employed-receipts-guide/", label: "Which receipts should a self-employed person keep?" },
     ],
   },

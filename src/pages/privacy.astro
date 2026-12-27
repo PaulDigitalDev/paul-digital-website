@@ -42,7 +42,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
         id: "widget-apps",
         name: "All our widget apps",
         text: [
-          "This applies to Glass Widgets, Tonal Widgets, Anything Widgets and Widgets: Aesthetic & Minimal.",
+          "This applies to Glass Widgets, Tonal Widgets, Dot Matrix Widgets: Anything and Aesthetic & Minimal Widgets.",
           `${WIDGET_PHOTOS} ${WEATHER}`,
         ],
       },
@@ -65,14 +65,15 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
       },
       {
         id: "anything-widgets",
-        name: "Anything Widgets: Dot Widgets",
+        name: "Dot Matrix Widgets: Anything (formerly Anything Widgets)",
+        short: "Dot Matrix Widgets",
         text: [`${STEPS} ${SHORTCUTS}`],
         ads: NO_ADS,
         purchases: PAID,
       },
       {
         id: "aesthetic-widgets",
-        name: "Widgets: Aesthetic & Minimal",
+        name: "Aesthetic & Minimal Widgets",
         short: "Aesthetic Widgets",
         text: ["This app uses photos and weather only as described for all our widget apps above."],
         ads: "Banner and full-screen ads inside the app, never on widgets (Google AdMob)",
@@ -123,14 +124,14 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
       },
       {
         id: "word-to-pdf",
-        name: "Word & DOCX to PDF Converter",
+        name: "Word to PDF Converter: DOCX",
         text: ["Documents you choose are converted on your device and are not uploaded."],
         ads: BANNER_ADS,
         purchases: REMOVE_ADS,
       },
       {
         id: "receipt-scanner",
-        name: "Receipt Scanner: Tax & Expense",
+        name: "Receipt Scanner: Tax Organizer",
         text: [
           "Receipt photos, the text read from them, expenses, trips and settings are stored only on your device. The camera is used only to photograph receipts, and text is read on your device with Google ML Kit. The app does not access your location, contacts or bank accounts.",
           "Exports and backups leave your device only when you save, email or share them. Deleted receipts are removed after 30 days, or at once if you delete them permanently. Reminders are optional notifications.",
@@ -192,7 +193,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
     apps: [
       {
         id: "wifi-analyzer",
-        name: "WiFi Analyzer: Network Tools",
+        name: "WiFi Analyzer: Channel & Speed",
         text: [
           "Android requires the Location permission to list nearby Wi-Fi networks. The app uses it only for that and does not send your location to us. Scan results, the names you give to devices and rooms, and speed test results stay on your device.",
           "The speed test exchanges random test data with Cloudflare (speed.cloudflare.com), which receives your IP address. The slow Wi-Fi check includes this test. Premium users can also turn on scheduled speed tests, which are off by default.",
@@ -203,7 +204,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
       },
       {
         id: "sharenet",
-        name: "ShareNet: Mobile WiFi Hotspot",
+        name: "ShareNet WiFi Hotspot Repeater",
         text: [
           "Traffic from connected devices passes through your phone to the internet. ShareNet counts data per device but never logs or stores the websites, addresses or content they visit. Settings and session history stay on your device.",
           "Nearby devices (Android 13 and newer) or Location (older versions) is used only to create the Wi-Fi network, not to read your location.",
@@ -222,7 +223,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
       },
       {
         id: "charging-test",
-        name: "Charging Test: Charger & Cable",
+        name: "Charging Speed & Charger Test (Charging Test)",
         text: [
           "The app reads the battery information your device provides. Saved tests and recorded charges stay on your device and are never sent to us. You can delete them in the app. Power figures are estimates.",
           "Recording charges is optional. If you turn on “Record my charges”, the app reads your battery’s level, status, current, voltage and temperature in the background, and notes whether the screen was on, from when you connect a charger until you remove it. It continues after your device restarts while this setting is on. You can turn it off in Settings or in the notification.",
@@ -233,7 +234,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
       },
       {
         id: "full-battery-alarm",
-        name: "Full Battery Charge Alarm",
+        name: "Battery Charge Alarm: Full Low (formerly Full Battery Charge Alarm)",
         text: [
           "The app reads the battery information your device provides to sound the alarm. Settings and charge history stay on your device.",
         ],
