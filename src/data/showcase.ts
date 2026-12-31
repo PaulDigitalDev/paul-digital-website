@@ -5,8 +5,6 @@ import { apps } from "./apps";
 
 export const PLAY_DEVELOPER_URL = "https://play.google.com/store/apps/dev?id=7949073170466838031";
 
-const play = (id: string) => `https://play.google.com/store/apps/details?id=${id}`;
-
 export interface ShowcaseApp {
   name: string;
   category: string;
@@ -28,56 +26,11 @@ const site = (slug: keyof typeof apps, category: string, blurb: string, tint: st
 export const showcaseApps: ShowcaseApp[] = [
   site("aesthetic-minimal-widgets", "Widgets", "1,444 widget styles for clocks, weather, photos, notes and more.", "#4b34c4"),
   site("dot-matrix-widgets", "Widgets", "Dot matrix clocks, weather, battery and more for a clean home screen.", "#2a2a2e"),
-  {
-    name: "Glass Widgets: Liquid & Dark",
-    category: "Widgets",
-    blurb: "Liquid, dark and tinted glass widgets for clocks, weather, battery and more.",
-    icon: "/apps/glass-widgets-icon.png",
-    href: play("com.pauldigital.glass.widgets"),
-    external: true,
-    tint: "#2b5ce6",
-    soon: true,
-  },
-  {
-    name: "Anime Depth Clock Wallpapers",
-    category: "Wallpapers",
-    blurb: "Original anime live wallpapers with the clock behind the character, 3D tilt and sakura petals.",
-    icon: "/apps/anime-depth-icon.png",
-    href: play("com.pauldigital.anime.depth.clock.wallpapers"),
-    external: true,
-    tint: "#5a1e6e",
-    soon: true,
-  },
-  {
-    name: "Depthly: Live Clock Wallpapers",
-    category: "Wallpapers",
-    blurb: "A live clock behind the subject of your wallpaper, or make your own from any photo.",
-    icon: "/apps/depthly-icon.png",
-    href: play("com.pauldigital.live.clock.wallpapers"),
-    external: true,
-    tint: "#7a3a8c",
-    soon: true,
-  },
-  {
-    name: "Tonal Widgets: Material You",
-    category: "Widgets",
-    blurb: "Soft Material You widgets that follow your wallpaper colours.",
-    icon: "/apps/tonal-widgets-icon.png",
-    href: play("com.pauldigital.widgets.material.you"),
-    external: true,
-    tint: "#3b3470",
-    soon: true,
-  },
-  {
-    name: "Lumio Launcher: Home Screen",
-    category: "Launcher",
-    blurb: "A fast, clean home screen that works with any icon pack. Free, no ads.",
-    icon: "/apps/lumio-launcher-icon.png",
-    href: play("com.pauldigital.launcher.lumio"),
-    external: true,
-    tint: "#6a4cf0",
-    soon: true,
-  },
+  site("glass-widgets", "Widgets", "Liquid, dark and tinted glass widgets for clocks, weather, battery and more.", "#2b5ce6"),
+  site("anime-live-clock-wallpapers", "Wallpapers", "Original anime live wallpapers with the clock behind the character, 3D tilt and sakura petals.", "#5a1e6e"),
+  site("depthly", "Wallpapers", "A live clock behind the subject of your wallpaper, or make your own from any photo.", "#7a3a8c"),
+  site("tonal-widgets", "Widgets", "Soft Material You widgets that follow your wallpaper colours.", "#3b3470"),
+  site("lumio-launcher", "Launcher", "A fast, clean home screen that works with any icon pack. Free, no ads.", "#6a4cf0"),
   site("image-to-pdf-converter", "PDF", "Turn photos and images into PDF files, offline.", "#d84a3a"),
   site("word-to-pdf-converter", "PDF", "Convert Word documents to PDF on your phone.", "#2f5fd0"),
   site("receipt-scanner", "Finance", "Scan receipts and keep expense records ready for tax time.", "#2a63e8"),
