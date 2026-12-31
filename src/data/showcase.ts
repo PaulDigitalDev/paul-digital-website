@@ -34,6 +34,7 @@ export const showcaseApps: ShowcaseApp[] = [
   site("image-to-pdf-converter", "PDF", "Turn photos and images into PDF files, offline.", "#d84a3a"),
   site("word-to-pdf-converter", "PDF", "Convert Word documents to PDF on your phone.", "#2f5fd0"),
   site("receipt-scanner", "Finance", "Scan receipts and keep expense records ready for tax time.", "#2a63e8"),
+  site("subcontractor-tax-rebate", "Finance", "Estimate your UK subcontractor tax refund and track deductions, expenses and mileage.", "#1b3a66"),
   site("compress-image-size", "Photos", "Shrink photos to an exact KB size for forms and uploads.", "#e0782b"),
   site("photo-exif-editor", "Photos", "Stamp photos with map and date, or edit their location and EXIF data.", "#3a7bd5"),
   site("wav-to-mp3-converter", "Audio", "Convert WAV recordings to small MP3 files.", "#8a3fd1"),
@@ -57,8 +58,8 @@ export const showcaseCategories = [
   },
   {
     name: "PDF & documents",
-    desc: "Image to PDF, Word to PDF and receipt scanning.",
-    count: "3 apps",
+    desc: "Image to PDF, Word to PDF, receipt scanning and tax records.",
+    count: "4 apps",
     href: "/apps/",
     external: false,
   },
