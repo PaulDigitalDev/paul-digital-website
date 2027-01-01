@@ -180,6 +180,18 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
         purchases: PREMIUM,
       },
       {
+        id: "paulprint",
+        name: "PaulPrint: Photo Print Layout",
+        text: [
+          "Photos you choose in PaulPrint, or share to it from another app, are copied to the app’s private storage on your device. They are edited and arranged there and are not uploaded to us. Your original photos are not changed.",
+          "Background change finds the person in a photo on your device with Google ML Kit. The photo is not sent to Google. ML Kit may send Google technical information, such as device and app details, an installation ID and performance data.",
+          "When you print, Android sends the page to the printer and print service you choose. Some print services belong to the printer’s maker or work online, and follow their own privacy policies. The app looks for printers on your own Wi-Fi network only, and the list is not sent to us.",
+          "Saved pages stay on your device until you delete them in the app, clear the app’s data or uninstall it. A page goes to another app only when you choose to share it.",
+        ],
+        ads: BANNER_ADS,
+        purchases: "Optional one-time purchase that removes ads and unlocks posters and unlimited background changes",
+      },
+      {
         id: "wav-to-mp3",
         name: "WAV to MP3 Converter Offline",
         text: ["Audio files you choose are converted on your device and are not uploaded."],
@@ -256,7 +268,7 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
       <div class="container">
         <span class="eyebrow">Legal information</span>
         <h1>Paul Digital Privacy Policy</h1>
-        <p>Effective Date: <time datetime="2026-12-26">December 26, 2026</time></p>
+        <p>Effective Date: <time datetime="2027-01-01">January 1, 2027</time></p>
       </div>
     </header>
 
@@ -306,8 +318,8 @@ const groups: { title: string; apps: AppPrivacy[] }[] = [
         <h2>Sharing, storage and deletion</h2>
         <p>
           We do not receive the data stored by our apps, so we do not share it. Data goes to another company only in the cases
-          named on this page: Google (ads, purchases and Play services), Open-Meteo (weather), OpenFreeMap (maps) and Cloudflare
-          (speed test and website). They handle it under their own policies.
+          named on this page: Google (ads, purchases and Play services), Open-Meteo (weather), OpenFreeMap (maps), Cloudflare
+          (speed test and website) and, when you print, the print service you choose. They handle it under their own policies.
         </p>
         <p>
           App data is kept in the app’s private storage until you delete it in the app, clear the app’s data or uninstall it.
